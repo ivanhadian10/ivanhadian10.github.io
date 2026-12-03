@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<base href="/stokku/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StokKu Premium</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#F4F6FB;color:#0F172A}
+  main{max-width:640px;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;gap:16px}
+  .card{background:#fff;border-radius:16px;padding:20px}
+  h1{margin:0;font-size:28px}
+  ul{margin:8px 0 0;padding-left:20px;line-height:1.8}
+  .price{font-size:30px;font-weight:800;color:#1D4ED8}
+  a.b{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 20px;border-radius:14px;font-weight:600;text-decoration:none;background:#15803D;color:#fff}
+  small{color:#475569;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <h1>StokKu Premium</h1>
+  <div class="card">
+    <div class="price">Rp99.000</div>
+    <small>sekali bayar, berlaku selamanya · uji coba gratis 7 hari di aplikasi</small>
+    <ul>
+      <li>Barang tanpa batas (gratis: 30 barang)</li>
+      <li>Beberapa pengguna dengan hak akses</li>
+      <li>Import barang dari Excel</li>
+      <li>Cetak label barcode (PDF &amp; printer Bluetooth)</li>
+      <li>Laporan PDF &amp; Excel</li>
+      <li>Batch &amp; kedaluwarsa, varian barang, multi gudang</li>
+      <li>Sinkron Google Sheet &amp; cadangan otomatis ke Google Drive</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>Cara membeli</b>
+    <p><small>Kirim pesan WhatsApp dengan email yang dipakai di aplikasi. Setelah pembayaran, Anda menerima kode Premium (diawali <b>SK1-</b>) untuk dimasukkan di aplikasi: Pengaturan &gt; StokKu Premium &gt; Sudah punya kode?</small></p>
+    <a class="b" id="wa" href="https://wa.me/6285882712202?text=Halo%2C%20saya%20mau%20beli%20StokKu%20Premium.">Beli lewat WhatsApp</a>
+  </div>
+  <small>© 2026 PT Adhyra Digital Technology · adhyradigitech@gmail.com</small>
+</main>
+<script>
+  // Isi email dari aplikasi ke pesan WhatsApp.
+  const email = new URLSearchParams(location.search).get('email');
+  if (email) {
+    const a = document.getElementById('wa');
+    a.href = 'https://wa.me/6285882712202?text=' + encodeURIComponent('Halo, saya mau beli StokKu Premium. Email: ' + email);
+  }
+</script>
+</body>
+</html>
