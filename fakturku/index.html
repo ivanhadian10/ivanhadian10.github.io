@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FakturKu — Penawaran, PO, Surat Jalan, Invoice &amp; Kwitansi</title>
+<meta name="description" content="Buat penawaran, purchase order, surat jalan, invoice dan kwitansi profesional dari HP. PPN & PPh 23, tanda tangan, stempel, QRIS, pengingat jatuh tempo via WhatsApp. Untuk Android, iPhone dan PC.">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:title" content="FakturKu — dokumen bisnis lengkap dalam satu aplikasi">
+<meta property="og:description" content="Penawaran → PO → Surat Jalan → Invoice → Kwitansi. Sekali isi, dokumen berikutnya terisi otomatis.">
+<meta property="og:image" content="https://kelolakeuanganku.my.id/fakturku/logo.png">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--brand:#1D4ED8;--brand2:#2563EB;--deep:#172554;--ink:#0F172A;--muted:#5B6478;--line:#E2E8F0;--ok:#10B981}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#F5F7FB;line-height:1.6}
+a{color:var(--brand)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:640px){nav .links a.hide{display:none}}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--brand);background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:11px}
+.hero{background:linear-gradient(160deg,#1E3A8A 0%,#1D4ED8 55%,#2563EB 100%);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr;padding-top:36px}}
+.hero h1{font-size:clamp(32px,5.2vw,54px);line-height:1.06;margin:0 0 16px;letter-spacing:-.025em}
+.hero p{font-size:18px;opacity:.9;margin:0 0 26px;max-width:560px}
+.hero .btn{background:#fff;color:var(--brand);border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero small{display:block;margin-top:14px;opacity:.75;font-size:14px}
+.phone{justify-self:center;width:300px;background:#0B1220;border-radius:40px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.screen{background:#fff;color:var(--ink);border-radius:30px;padding:20px 18px;font-size:12px}
+.inv-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--brand);padding-bottom:10px}
+.inv-top b{font-size:13px}.inv-top .t{font-size:18px;font-weight:800;color:var(--brand);letter-spacing:.06em}
+.inv-meta{display:flex;justify-content:space-between;margin:10px 0;color:var(--muted);font-size:11px}
+.inv-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.inv-tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+.inv-tot.big{color:var(--ink);font-weight:800;font-size:14px;border-top:2px solid var(--ink);margin-top:4px;padding-top:7px}
+.terb{background:#EFF4FF;border-radius:8px;padding:6px 8px;margin-top:8px;font-style:italic;font-size:10.5px;color:#1E3A8A}
+.sign{display:flex;justify-content:flex-end;margin-top:12px}
+.sign div{text-align:center;font-size:10.5px;color:var(--muted)}
+.stamp{width:54px;height:54px;border:2px solid #2563EB;border-radius:50%;margin:4px auto;display:flex;align-items:center;justify-content:center;color:#2563EB;font-weight:800;font-size:9px;transform:rotate(-12deg);opacity:.75}
+.paid{display:inline-block;background:#D1FAE5;color:#047857;font-weight:800;font-size:10px;padding:2px 8px;border-radius:99px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:17px;margin:0 0 30px;max-width:640px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.step .n{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-bottom:10px}
+.step b{display:block;font-size:16px}.step span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .i{width:44px;height:44px;border-radius:12px;background:#EFF4FF;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.f b{display:block;font-size:17px;margin-bottom:4px}.f p{margin:0;color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.plan.pro{border:2px solid var(--brand)}
+.plan h3{margin:0;font-size:20px}.plan .p{font-size:32px;font-weight:800;margin:4px 0 8px}.plan .p small{font-size:14px;color:var(--muted);font-weight:500}
+.plan ul{margin:0;padding-left:20px;color:var(--muted)}.plan li{padding:3px 0}
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.install{grid-template-columns:1fr}}
+.install .f ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.cta{background:var(--deep);color:#fff;border-radius:28px;padding:40px;text-align:center}
+.cta p{opacity:.8;margin:0 0 20px}
+.cta .btn{background:#fff;color:var(--deep);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="./"><img src="logo.png" alt="">FakturKu</a>
+  <div class="links">
+    <a class="hide" href="#fitur">Fitur</a>
+    <a class="hide" href="#harga">Harga</a>
+    <a class="btn sm" href="app/">Buka aplikasi</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Invoice rapi dalam 1 menit, langsung dari HP.</h1>
+    <p>Penawaran, purchase order, surat jalan, invoice, dan kwitansi dalam satu aplikasi. Isi sekali, dokumen berikutnya terisi otomatis lengkap dengan PPN, PPh 23, tanda tangan, dan stempel.</p>
+    <div class="btns">
+      <a class="btn" href="download/FakturKu.apk" download>⬇ Download APK Android</a>
+      <a class="btn ghost" href="app/">Buka versi web (iPhone &amp; PC)</a>
+    </div>
+    <small>Gratis 10 dokumen per bulan · tanpa daftar akun · data tersimpan di HP &amp; Google Drive Anda</small>
+  </div>
+  <div class="phone"><div class="screen">
+    <div class="inv-top"><div><b>CV Maju Bersama</b><br><span style="color:#5B6478">Jl. Merdeka 12, Bandung</span></div><div class="t">INVOICE</div></div>
+    <div class="inv-meta"><span>INV/2026/12/007<br>Kepada: PT Sinar Jaya</span><span style="text-align:right">1 Des 2026<br>Jatuh tempo 15 Des</span></div>
+    <div class="inv-row"><span>Jasa desain logo<br><span style="color:#5B6478">1 paket × Rp4.000.000</span></span><b>Rp4.000.000</b></div>
+    <div class="inv-row"><span>Cetak brosur A4<br><span style="color:#5B6478">1.000 lbr × Rp1.500</span></span><b>Rp1.500.000</b></div>
+    <div class="inv-tot" style="margin-top:6px"><span>Subtotal</span><span>Rp5.500.000</span></div>
+    <div class="inv-tot"><span>PPN 11%</span><span>Rp605.000</span></div>
+    <div class="inv-tot"><span>PPh 23 (2%)</span><span>-Rp110.000</span></div>
+    <div class="inv-tot big"><span>Total</span><span>Rp5.995.000</span></div>
+    <div class="terb">Lima juta sembilan ratus sembilan puluh lima ribu rupiah</div>
+    <div class="sign"><div>Bandung, 1 Desember 2026<div class="stamp">MAJU<br>BERSAMA</div><b style="color:#0F172A">Rina Wijaya</b><br>Direktur</div></div>
+    <div style="margin-top:8px"><span class="paid">LUNAS</span></div>
+  </div></div>
+</div></header>
+
+<section><div class="w">
+  <h2>Satu alur, lima dokumen</h2>
+  <p class="sub">Ubah penawaran jadi PO, surat jalan, invoice, lalu kwitansi dengan satu ketukan. Barang, harga, dan data pelanggan ikut terbawa.</p>
+  <div class="flow">
+    <div class="step"><div class="n" style="background:#7C3AED">1</div><b>Penawaran</b><span>Quotation dengan masa berlaku</span></div>
+    <div class="step"><div class="n" style="background:#0891B2">2</div><b>Purchase Order</b><span>PO ke supplier atau dari pelanggan</span></div>
+    <div class="step"><div class="n" style="background:#D97706">3</div><b>Surat Jalan</b><span>Tanda terima barang, 3 tanda tangan</span></div>
+    <div class="step"><div class="n" style="background:#1D4ED8">4</div><b>Invoice</b><span>DP, pelunasan, jatuh tempo</span></div>
+    <div class="step"><div class="n" style="background:#059669">5</div><b>Kwitansi</b><span>Bukti bayar dengan terbilang</span></div>
+  </div>
+</div></section>
+
+<section id="fitur" style="padding-top:0"><div class="w">
+  <h2>Semua yang dibutuhkan usaha kecil</h2>
+  <p class="sub">Dibuat untuk UMKM, kontraktor, vendor, freelancer, dan toko grosir di Indonesia.</p>
+  <div class="grid">
+    <div class="f"><div class="i">🧾</div><b>PPN &amp; PPh 23</b><p>Hitung DPP, PPN, dan potongan PPh 23 otomatis. Diskon persen atau nominal, ongkir, dan uang muka.</p></div>
+    <div class="f"><div class="i">✍️</div><b>Kop, tanda tangan &amp; stempel</b><p>Pasang logo, tanda tangan, stempel, dan QRIS sekali saja. Muncul di setiap PDF.</p></div>
+    <div class="f"><div class="i">💬</div><b>Tagih via WhatsApp</b><p>Kirim PDF dan pesan tagihan ke pelanggan. Pengingat H-3, hari H, dan saat lewat jatuh tempo.</p></div>
+    <div class="f"><div class="i">📦</div><b>Katalog &amp; stok</b><p>Simpan barang dan jasa beserta harganya. Stok berkurang otomatis dari surat jalan dan invoice.</p></div>
+    <div class="f"><div class="i">🔁</div><b>Invoice berulang</b><p>Tagihan sewa, langganan, atau retainer dibuat otomatis tiap bulan.</p></div>
+    <div class="f"><div class="i">🇮🇩</div><b>Bahasa Indonesia &amp; Inggris</b><p>Pilih bahasa per dokumen, termasuk terbilang dalam bahasa Inggris untuk klien asing.</p></div>
+    <div class="f"><div class="i">📊</div><b>Laporan piutang</b><p>Lihat siapa yang belum bayar, penjualan per bulan, dan export Excel untuk pembukuan.</p></div>
+    <div class="f"><div class="i">🏢</div><b>Beberapa usaha</b><p>Kelola beberapa usaha dengan kop, nomor dokumen, dan rekening masing-masing.</p></div>
+    <div class="f"><div class="i">☁️</div><b>Sinkron Google</b><p>Data tersimpan di Google Spreadsheet milik Anda sendiri. Buka dari HP, tablet, atau PC.</p></div>
+  </div>
+</div></section>
+
+<section id="harga" style="padding-top:0"><div class="w">
+  <h2>Harga</h2>
+  <p class="sub">Mulai gratis. Upgrade sekali bayar bila usaha makin ramai.</p>
+  <div class="price">
+    <div class="plan"><h3>Gratis</h3><div class="p">Rp0</div>
+      <ul><li>Semua jenis dokumen</li><li>10 dokumen per bulan</li><li>1 usaha</li><li>PDF dengan tulisan kecil "Dibuat dengan FakturKu"</li></ul></div>
+    <div class="plan pro"><h3>Premium</h3><div class="p"><span class="cfg-harga">Rp99.000</span> <small class="cfg-ket">sekali bayar, berlaku selamanya</small></div>
+      <ul><li>Dokumen tanpa batas, PDF tanpa watermark</li><li>Beberapa usaha, semua template &amp; warna</li><li>Sinkron Google, invoice berulang, laporan Excel</li></ul>
+      <div class="btns" style="margin-top:14px"><a class="btn" href="premium.html">Lihat Premium</a></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2>Pasang di perangkat Anda</h2>
+  <div class="install">
+    <div class="f"><div class="i">🤖</div><b>Android</b><ol>
+      <li>Ketuk <a href="download/FakturKu.apk" download>Download APK</a>.</li>
+      <li>Buka file <b>FakturKu.apk</b> dari notifikasi atau folder Download.</li>
+      <li>Bila diminta, izinkan "Instal aplikasi tidak dikenal", lalu Instal.</li></ol></div>
+    <div class="f"><div class="i">🍎</div><b>iPhone &amp; iPad</b><ol>
+      <li>Buka <a href="app/">versi web</a> di Safari.</li>
+      <li>Ketuk tombol Bagikan → <b>Tambahkan ke Layar Utama</b>.</li>
+      <li>FakturKu muncul seperti aplikasi biasa.</li></ol></div>
+    <div class="f"><div class="i">💻</div><b>PC / Laptop</b><ol>
+      <li>Buka <a href="app/">versi web</a> di Chrome atau Edge.</li>
+      <li>Klik ikon instal di bilah alamat.</li>
+      <li>Login Google yang sama untuk sinkron dengan HP (Premium).</li></ol></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="cta">
+    <h2>Kirim invoice pertama Anda hari ini</h2>
+    <p>Gratis, tanpa kartu kredit, tanpa daftar akun.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="download/FakturKu.apk" download>⬇ Download APK</a>
+      <a class="btn" href="app/" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Buka versi web</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <a href="premium.html">Premium</a> · <a href="privacy.html">Kebijakan Privasi</a> · <a href="terms.html">Syarat &amp; Ketentuan</a> · <a href="/">KeuanganKu</a><br>
+  © 2026 PT Adhyra Digital Technology. Hak cipta dilindungi undang-undang.
+</div></footer>
+<script>
+// Hitung unduhan APK (file tetap diunduh langsung, walau penghitung gagal).
+document.querySelectorAll('a[href$="FakturKu.apk"]').forEach(a => a.addEventListener('click', () => {
+  try { navigator.sendBeacon('/api/dl?app=fk'); } catch (e) {}
+}));
+fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
+  if (!c) return;
+  if (c.fk_harga) document.querySelectorAll('.cfg-harga').forEach(e => e.textContent = c.fk_harga);
+  if (c.fk_keterangan_harga) document.querySelectorAll('.cfg-ket').forEach(e => e.textContent = c.fk_keterangan_harga);
+}).catch(() => {});
+</script>
+</body>
+</html>
