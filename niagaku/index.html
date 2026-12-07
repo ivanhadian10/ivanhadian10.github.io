@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NiagaKu — Catat Beli, Jual, Stok &amp; Laba Usaha</title>
+<meta name="description" content="Aplikasi catat pembelian, penjualan, stok, kas, dan laba untuk semua jenis usaha: minyak jelantah, beras & sembako, rongsok, hasil tani, UMKM produksi, sampai jasa. Nota timbang, pengingat piutang, laporan PDF A4.">
+<meta property="og:title" content="NiagaKu — catat beli, jual, stok & laba usaha">
+<meta property="og:description" content="Untuk semua jenis usaha. Nota timbang, stok & HPP otomatis, laporan laba rugi siap cetak.">
+<meta property="og:image" content="https://kelolakeuanganku.my.id/niagaku/logo.png">
+<meta name="theme-color" content="#14532D">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--brand:#15803D;--deep:#14532D;--amber:#B45309;--ink:#1C1917;--muted:#57534E;--line:#E7E5E4;--bg:#F7F6F2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--brand)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:640px){nav .links a.hide{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--brand);background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:11px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr;padding-top:36px}}
+.hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.025em}
+.hero p{font-size:18px;color:#DCFCE7;margin:0 0 26px;max-width:560px}
+.hero .btn{background:#fff;color:var(--deep);border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero small{display:block;margin-top:14px;color:#BBF7D0;font-size:14px}
+.phone{justify-self:center;width:300px;background:#0C0A09;border-radius:40px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.screen{background:var(--bg);color:var(--ink);border-radius:30px;padding:18px 16px;font-size:12px}
+.card{background:#14532D;color:#fff;border-radius:18px;padding:14px}
+.card .k{font-size:11px;color:#D9F99D}.card .v{font-size:24px;font-weight:800}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mini div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 8px;font-size:10px;color:#DCFCE7}
+.mini b{display:block;color:#fff;font-size:12px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.acts div{border-radius:14px;padding:10px;font-weight:800;font-size:13px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.row{display:flex;justify-content:space-between;padding:4px 0}
+section{padding:64px 0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:17px;margin:0 0 30px;max-width:660px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.kinds{grid-template-columns:1fr 1fr}}
+.kind{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kind b{display:block}.kind span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .i{width:44px;height:44px;border-radius:12px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.f b{display:block;font-size:17px;margin-bottom:4px}.f p{margin:0;color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.plan.pro{border:2px solid var(--brand)}
+.plan h3{margin:0;font-size:20px}.plan .p{font-size:32px;font-weight:800;margin:4px 0 8px}.plan .p small{font-size:14px;color:var(--muted);font-weight:500}
+.plan ul{margin:0;padding-left:20px;color:var(--muted)}.plan li{padding:3px 0}
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.install{grid-template-columns:1fr}}
+.install .f ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.cta{background:var(--deep);color:#fff;border-radius:28px;padding:40px;text-align:center}
+.cta p{color:#DCFCE7;margin:0 0 20px}
+.cta .btn{background:#fff;color:var(--deep);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="./"><img src="logo.png" alt="">NiagaKu</a>
+  <div class="links">
+    <a class="hide" href="#fitur">Fitur</a>
+    <a class="hide" href="#harga">Harga</a>
+    <a class="btn sm" href="app/">Buka aplikasi</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Catat beli, jual, stok &amp; laba usaha dari HP.</h1>
+    <p>Untuk semua jenis usaha: minyak jelantah, beras &amp; sembako, rongsok, hasil tani, UMKM produksi, sampai jasa. Stok dan modal (HPP) dihitung otomatis, laporan laba rugi siap cetak.</p>
+    <div class="btns">
+      <a class="btn" href="download/NiagaKu.apk" download>⬇ Download APK Android</a>
+      <a class="btn ghost" href="app/">Pakai di iPhone / PC</a>
+    </div>
+    <small>Gratis untuk mulai · data tersimpan di HP Anda sendiri</small>
+  </div>
+  <div class="phone"><div class="screen">
+    <div style="font-size:11px;color:#57534E">Minyak jelantah · Desember</div>
+    <div style="font-weight:800;font-size:15px;margin-bottom:10px">UD Berkah Jelantah</div>
+    <div class="card"><div class="k">Laba bersih bulan ini</div><div class="v">Rp6.900.000</div>
+      <div class="mini"><div>Penjualan<b>Rp24,5 jt</b></div><div>Pembelian<b>Rp18,9 jt</b></div><div>Biaya<b>Rp1,35 jt</b></div></div></div>
+    <div class="acts"><div style="background:#DCFCE7;color:#14532D">Jual</div><div style="background:#FEF3C7;color:#78350F">Beli</div><div style="background:#fff;border:1px solid #E7E5E4">Biaya</div></div>
+    <div class="box"><div class="row"><b>Stok gudang</b><span>1.240 kg</span></div><div class="row" style="color:#57534E"><span>Nilai stok</span><span>Rp8.060.000</span></div></div>
+    <div class="box"><div class="row"><span>Warung Bu Tini · 42 kg</span><b>−Rp273.000</b></div><div class="row"><span>CV Pengepul · 500 kg</span><b style="color:#15803D">+Rp4.900.000</b></div></div>
+    <div style="font-size:10px;color:#57534E;margin-top:8px;text-align:center">Contoh tampilan</div>
+  </div></div>
+</div></header>
+
+<section><div class="w">
+  <h2>Satu aplikasi, menyesuaikan usaha Anda</h2>
+  <p class="sub">Pilih jenis usaha saat pertama kali membuka aplikasi. Barang, satuan, dan istilahnya langsung menyesuaikan, dan bisa punya lebih dari satu usaha.</p>
+  <div class="kinds">
+    <div class="kind"><b>Minyak jelantah</b><span>kg · liter · jeriken</span></div>
+    <div class="kind"><b>Beras &amp; sembako</b><span>kg · karung · pcs</span></div>
+    <div class="kind"><b>Rongsok &amp; barang bekas</b><span>kg · pcs</span></div>
+    <div class="kind"><b>Hasil tani &amp; ternak</b><span>kg · ekor · ikat</span></div>
+    <div class="kind"><b>Makanan &amp; minuman</b><span>bahan baku → produk</span></div>
+    <div class="kind"><b>Kerajinan &amp; konveksi</b><span>pcs · lusin · meter</span></div>
+    <div class="kind"><b>Laundry, salon, bengkel</b><span>layanan + status order</span></div>
+    <div class="kind"><b>Usaha lainnya</b><span>atur sendiri</span></div>
+  </div>
+</div></section>
+
+<section id="fitur" style="padding-top:0"><div class="w">
+  <h2>Semua yang dibutuhkan usaha jual-beli</h2>
+  <p class="sub">Dirancang untuk dipakai di lapangan: cepat, jelas, dan tetap jalan tanpa sinyal.</p>
+  <div class="grid">
+    <div class="f"><div class="i">⚖️</div><b>Nota timbang</b><p>Berat kotor, berat wadah, potongan air/kotoran, langsung jadi berat bersih. Cetak ke printer thermal Bluetooth 58/80 mm atau kirim WA.</p></div>
+    <div class="f"><div class="i">📦</div><b>Stok &amp; HPP otomatis</b><p>Stok bertambah saat beli, berkurang saat jual. Modal rata-rata dan laba tiap transaksi langsung terlihat.</p></div>
+    <div class="f"><div class="i">🏷️</div><b>Grade &amp; satuan</b><p>Grade A/B, premium/medium, serta konversi jeriken atau karung ke kg.</p></div>
+    <div class="f"><div class="i">🤝</div><b>Pemasok &amp; pembeli</b><p>Harga khusus per kontak, riwayat transaksi, hutang-piutang, dan tombol WhatsApp.</p></div>
+    <div class="f"><div class="i">🔔</div><b>Pengingat pintar</b><p>Piutang jatuh tempo, pemasok yang lama tidak setor, dan stok di bawah minimum.</p></div>
+    <div class="f"><div class="i">💰</div><b>Kas, modal &amp; prive</b><p>Saldo tunai dan bank, modal masuk, dan uang yang diambil pemilik, supaya laba tetap jujur.</p></div>
+    <div class="f"><div class="i">🏭</div><b>Produksi UMKM</b><p>Bahan baku berkurang, produk jadi bertambah, modal per produk dihitung otomatis.</p></div>
+    <div class="f"><div class="i">🧺</div><b>Order jasa</b><p>Status diterima → diproses → selesai → diambil, dengan pesan WA otomatis ke pelanggan.</p></div>
+    <div class="f"><div class="i">📄</div><b>Laporan PDF A4</b><p>Laba rugi, rekap pembelian &amp; penjualan, stok, hutang &amp; piutang, lengkap dengan kop dan tanda tangan.</p></div>
+  </div>
+</div></section>
+
+<section id="harga" style="padding-top:0"><div class="w">
+  <h2>Harga</h2>
+  <p class="sub">Mulai gratis. Upgrade sekali bayar saat usaha makin ramai.</p>
+  <div class="price">
+    <div class="plan"><h3>Gratis</h3><div class="p">Rp0</div>
+      <ul><li>Catat beli, jual, biaya tanpa batas</li><li>5 barang / jasa</li><li>1 usaha</li><li>Nota WA &amp; laporan bulanan PDF</li></ul></div>
+    <div class="plan pro"><h3>Premium</h3><div class="p"><span class="cfg-harga">Rp79.000</span> <small class="cfg-ket">sekali bayar, berlaku selamanya</small></div>
+      <ul><li>Barang &amp; jasa tanpa batas</li><li>Beberapa usaha dalam satu akun</li><li>Sinkron Google Spreadsheet, pakai di beberapa HP</li><li>Laporan tahunan &amp; export Excel, PDF tanpa watermark</li><li>Cetak langsung ke printer thermal Bluetooth</li></ul>
+      <p style="margin:14px 0 0"><a class="btn sm" href="premium.html">Beli Premium</a></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2>Cara pasang</h2>
+  <div class="install">
+    <div class="f"><b>Android</b><ol>
+      <li>Ketuk <a href="download/NiagaKu.apk" download>Download APK</a>.</li>
+      <li>Buka file <b>NiagaKu.apk</b> dari notifikasi atau folder Download.</li>
+      <li>Izinkan "instal dari sumber ini" bila diminta, lalu Instal.</li></ol></div>
+    <div class="f"><b>iPhone / iPad</b><ol>
+      <li>Buka <a href="app/">kelolakeuanganku.my.id/niagaku/app</a> di Safari.</li>
+      <li>Ketuk tombol Bagikan → <b>Tambahkan ke Layar Utama</b>.</li>
+      <li>NiagaKu muncul seperti aplikasi biasa.</li></ol></div>
+    <div class="f"><b>PC / laptop</b><ol>
+      <li>Buka <a href="app/">alamat aplikasi</a> di Chrome atau Edge.</li>
+      <li>Klik ikon pasang di kolom alamat.</li></ol></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="cta">
+    <h2>Mulai catat usaha Anda hari ini</h2>
+    <p>Pilih jenis usaha, catat pembelian pertama, dan lihat laba Anda bergerak.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="download/NiagaKu.apk" download>⬇ Download APK</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  © 2026 PT Adhyra Digital Technology · <a href="privacy.html">Kebijakan privasi</a> · <a href="terms.html">Ketentuan layanan</a>
+</div></footer>
+<script>
+document.querySelectorAll('a[href$="NiagaKu.apk"]').forEach(a => a.addEventListener('click', () => {
+  try { navigator.sendBeacon('/api/dl?app=nk'); } catch (e) {}
+}));
+fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
+  if (!c) return;
+  if (c.nk_harga) document.querySelectorAll('.cfg-harga').forEach(e => e.textContent = c.nk_harga);
+  if (c.nk_keterangan_harga) document.querySelectorAll('.cfg-ket').forEach(e => e.textContent = c.nk_keterangan_harga);
+}).catch(() => {});
+</script>
+</body>
+</html>

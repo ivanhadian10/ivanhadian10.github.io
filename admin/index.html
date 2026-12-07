@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin KeuanganKu</title>
+<link rel="icon" href="../favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F7F6;color:#13201E;line-height:1.5}
+[hidden]{display:none!important}
+header{background:#0F766E;color:#fff}header>div{max-width:720px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+header img{width:34px;height:34px;border-radius:9px;background:#fff}header b{font-size:18px}header small{display:block;opacity:.85;font-size:12px}
+header button{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;padding:8px 12px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px}
+.tabs button{background:#fff;color:#13201E;border:1px solid #E2EAE8;white-space:nowrap;padding:10px 16px}
+.tabs button.on{background:#0F766E;color:#fff;border-color:#0F766E}
+.card{background:#fff;border:1px solid #E2EAE8;border-radius:18px;padding:18px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:14px}
+input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1px solid #CBD8D5;border-radius:12px;background:#fff}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;resize:vertical}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:#0F766E;color:#fff}
+button.sec{background:#E6F3F1;color:#0F766E}button.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+button:disabled{opacity:.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.muted{color:#5B6B68;font-size:13px}.ok{color:#15803D;font-weight:600}.err{color:#B91C1C;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#fff;border:1px solid #E2EAE8;border-radius:16px;padding:14px}
+.stat small{color:#5B6B68;font-size:12px}.stat b{display:block;font-size:24px;margin-top:2px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px;border-bottom:1px solid #E2EAE8}
+.chart div{flex:1;background:#14B8A6;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart div:hover:after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#13201E;color:#fff;font-size:11px;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.ord{border-bottom:1px solid #EEF3F2;padding:12px 0}.ord:last-child{border:0}
+.ord .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ord code{display:block;font-size:11px;color:#5B6B68;word-break:break-all;margin:4px 0 8px}
+.pill{font-size:11px;background:#E6F3F1;color:#0F766E;padding:2px 8px;border-radius:999px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div>
+  <img src="../logo.png" alt="">
+  <div><b>Admin KeuanganKu &amp; FakturKu</b><small>PT Adhyra Digital Technology</small></div>
+  <button id="logout" hidden>Keluar</button>
+</div></header>
+
+<main>
+  <!-- Login -->
+  <section id="login" class="card">
+    <h2>Masuk admin</h2>
+    <label for="pw">Password admin</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN yang diatur di Cloudflare">
+    <div id="otpBox" hidden>
+      <label for="otp">Kode OTP (6 angka dari Google Authenticator)</label>
+      <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    </div>
+    <label for="key">Kunci rahasia (untuk membuat kode)</label>
+    <input id="key" type="password" autocomplete="off" placeholder="Dari file KUNCI-Premium, bagian 1">
+    <div class="row"><button id="doLogin">Masuk</button></div>
+    <p id="loginMsg" class="muted"></p>
+  </section>
+
+  <div id="app" hidden>
+    <nav class="tabs">
+      <button data-t="kode" class="on">Buat kode</button>
+      <button data-t="riwayat">Riwayat</button>
+      <button data-t="statistik">Statistik</button>
+      <button data-t="harga">Harga &amp; kontak</button>
+      <button data-t="keamanan">Keamanan</button>
+    </nav>
+
+    <!-- Buat kode -->
+    <section id="t-kode" class="card">
+      <h2>Buat kode Premium</h2>
+      <label for="prod">Aplikasi</label>
+      <select id="prod">
+        <option value="keuanganku">KeuanganKu (keuangan pribadi)</option>
+        <option value="fakturku">FakturKu (invoice &amp; dokumen bisnis)</option>
+        <option value="kasirku">KasirKu (kasir UMKM &amp; warung)</option>
+        <option value="stokku">StokKu (stok barang &amp; gudang)</option>
+        <option value="hppku">HPPKu (hitung HPP &amp; harga jual)</option>
+        <option value="akuntansiku">AkuntansiKu (pembukuan perusahaan)</option>
+        <option value="asetku">AsetKu (manajemen aset)</option>
+      </select>
+      <label for="email">Email Google pembeli</label>
+      <input id="email" type="email" inputmode="email" autocomplete="off" placeholder="nama@gmail.com">
+      <label for="note">Catatan (opsional)</label>
+      <input id="note" placeholder="mis. Transfer BCA, a.n. Budi / iPaymu INV-123">
+      <div class="row"><button id="gen">Buat kode</button></div>
+      <div id="out" hidden>
+        <p class="muted" style="margin:16px 0 6px">Kode untuk <b id="outEmail"></b>:</p>
+        <textarea id="code" rows="3" readonly></textarea>
+        <div class="row">
+          <button id="copy">Salin kode</button>
+          <button id="wa" class="sec">Kirim via WhatsApp</button>
+        </div>
+      </div>
+      <p id="genMsg"></p>
+    </section>
+
+    <!-- Riwayat -->
+    <section id="t-riwayat" class="card" hidden>
+      <h2>Riwayat kode Premium</h2>
+      <div class="row" style="margin-top:0">
+        <input id="q" type="search" placeholder="Cari email…" style="flex:2;min-width:160px">
+        <select id="qProd" style="flex:1;min-width:130px">
+          <option value="">Semua aplikasi</option>
+          <option value="keuanganku">KeuanganKu</option>
+          <option value="fakturku">FakturKu</option>
+          <option value="kasirku">KasirKu</option>
+          <option value="stokku">StokKu</option>
+          <option value="hppku">HPPKu</option>
+          <option value="akuntansiku">AkuntansiKu</option>
+          <option value="asetku">AsetKu</option>
+        </select>
+      </div>
+      <p id="ordMsg" class="muted"></p>
+      <div id="orders"></div>
+    </section>
+
+    <!-- Statistik -->
+    <section id="t-statistik" hidden>
+      <div class="stats">
+        <div class="stat"><small>Unduhan APK (total)</small><b id="sTotal">–</b></div>
+        <div class="stat"><small>Unduhan hari ini</small><b id="sToday">–</b></div>
+        <div class="stat"><small>Kode Premium terjual</small><b id="sSold">–</b></div>
+        <div class="stat"><small>Pendapatan (total)</small><b id="sRev">–</b></div>
+        <div class="stat"><small>Terjual bulan ini</small><b id="sSoldM">–</b></div>
+        <div class="stat"><small>Pendapatan bulan ini</small><b id="sRevM">–</b></div>
+        <div class="stat"><small>KeuanganKu terjual</small><b id="sKK">–</b></div>
+        <div class="stat"><small>FakturKu terjual</small><b id="sFK">–</b></div>
+        <div class="stat"><small>Unduhan APK FakturKu</small><b id="sFkTotal">–</b></div>
+        <div class="stat"><small>Unduhan FakturKu hari ini</small><b id="sFkToday">–</b></div>
+        <div class="stat"><small>KasirKu terjual</small><b id="sKS">–</b></div>
+        <div class="stat"><small>Unduhan APK KasirKu</small><b id="sKsTotal">–</b></div>
+        <div class="stat"><small>Unduhan KasirKu hari ini</small><b id="sKsToday">–</b></div>
+        <div class="stat"><small>StokKu terjual</small><b id="sSK">–</b></div>
+        <div class="stat"><small>Unduhan APK StokKu</small><b id="sSkTotal">–</b></div>
+        <div class="stat"><small>Unduhan StokKu hari ini</small><b id="sSkToday">–</b></div>
+        <div class="stat"><small>HPPKu terjual</small><b id="sHP">–</b></div>
+        <div class="stat"><small>Unduhan APK HPPKu</small><b id="sHpTotal">–</b></div>
+        <div class="stat"><small>Unduhan HPPKu hari ini</small><b id="sHpToday">–</b></div>
+        <div class="stat"><small>AkuntansiKu terjual</small><b id="sAK">–</b></div>
+        <div class="stat"><small>Unduhan APK AkuntansiKu</small><b id="sAkTotal">–</b></div>
+        <div class="stat"><small>Unduhan AkuntansiKu hari ini</small><b id="sAkToday">–</b></div>
+        <div class="stat"><small>AsetKu terjual</small><b id="sAS">–</b></div>
+        <div class="stat"><small>Unduhan APK AsetKu</small><b id="sAsTotal">–</b></div>
+        <div class="stat"><small>Unduhan AsetKu hari ini</small><b id="sAsToday">–</b></div>
+      </div>
+      <div class="card">
+        <h2>Laporan Excel untuk pembukuan</h2>
+        <label for="per">Periode</label>
+        <select id="per">
+          <option value="bulan">Bulan ini</option>
+          <option value="lalu">Bulan lalu</option>
+          <option value="tahun">Tahun ini</option>
+          <option value="semua">Semua data</option>
+          <option value="pilih">Pilih tanggal…</option>
+        </select>
+        <div id="perCustom" class="row" hidden>
+          <div style="flex:1;min-width:140px"><label for="pFrom">Dari</label><input id="pFrom" type="date"></div>
+          <div style="flex:1;min-width:140px"><label for="pTo">Sampai</label><input id="pTo" type="date"></div>
+        </div>
+        <div class="row"><button id="xls">⬇ Export Excel</button></div>
+        <p class="muted" id="xlsMsg">Berisi: Ringkasan, Daftar penjualan, Rekap per bulan, dan Unduhan harian.</p>
+      </div>
+      <div class="card">
+        <h2>Pengguna uji coba FakturKu</h2>
+        <p class="muted" id="trialNote">Memuat…</p>
+        <div id="trialList"></div>
+      </div>
+      <div class="card">
+        <h2>Pengguna uji coba KasirKu</h2>
+        <p class="muted" id="trialNoteS">Memuat…</p>
+        <div id="trialListS"></div>
+      </div>
+      <div class="card">
+        <h2>Pengguna uji coba KeuanganKu</h2>
+        <p class="muted" id="trialNoteK">Memuat…</p>
+        <div id="trialListK"></div>
+      </div>
+      <div class="card">
+        <h2>Unduhan APK KeuanganKu 30 hari terakhir</h2>
+        <div class="chart" id="chart"></div>
+        <p class="muted" id="chartNote"></p>
+      </div>
+    </section>
+
+    <!-- Keamanan -->
+    <section id="t-keamanan" class="card" hidden>
+      <h2>Verifikasi 2 langkah (2FA)</h2>
+      <p class="muted" style="margin:0">Jika aktif, setiap masuk panel wajib memasukkan password <b>dan</b> kode OTP 6 angka dari aplikasi <b>Google Authenticator</b> di HP Anda.</p>
+      <p id="faStatus" style="font-weight:700;margin:14px 0 0"></p>
+
+      <div id="faOff" hidden>
+        <div class="row"><button id="faStart">Aktifkan 2FA</button></div>
+        <div id="faSetup" hidden>
+          <ol class="muted" style="padding-left:18px">
+            <li>Pasang <b>Google Authenticator</b> dari Play Store / App Store.</li>
+            <li>Ketuk tombol di bawah, <b>atau</b> di aplikasi pilih <b>+ → Masukkan kunci penyiapan</b>, isi nama <i>KeuanganKu Admin</i> dan kunci berikut (jenis: <i>Berbasis waktu</i>).</li>
+            <li>Masukkan kode 6 angka yang muncul di aplikasi.</li>
+          </ol>
+          <textarea id="faSecret" rows="2" readonly></textarea>
+          <div class="row">
+            <a id="faLink" href="#"><button class="sec" type="button">Buka di Authenticator</button></a>
+            <button class="sec" id="faCopy" type="button">Salin kunci</button>
+          </div>
+          <label for="faCode">Kode OTP dari aplikasi</label>
+          <input id="faCode" inputmode="numeric" maxlength="6" placeholder="123456">
+          <div class="row"><button id="faEnable">Konfirmasi &amp; aktifkan</button></div>
+        </div>
+      </div>
+
+      <div id="faOn" hidden>
+        <label for="faOffCode">Untuk mematikan 2FA, masukkan kode OTP saat ini</label>
+        <input id="faOffCode" inputmode="numeric" maxlength="6" placeholder="123456">
+        <div class="row"><button id="faDisable" class="sec" style="color:#B91C1C">Matikan 2FA</button></div>
+      </div>
+      <p id="faMsg"></p>
+      <p class="muted">HP hilang / aplikasi authenticator terhapus? Buka Cloudflare → Storage &amp; databases → D1 → <b>keuanganku</b> → Console, lalu jalankan:<br><code>UPDATE settings SET v='0' WHERE k='totp_on';</code></p>
+    </section>
+    <section id="t-keamanan2" class="card" hidden>
+      <h2>Sesi login</h2>
+      <p class="muted" style="margin:0">Login tersimpan 30 hari di perangkat ini. Panel otomatis terkunci 15 menit setelah 5 kali salah password / kode OTP.</p>
+      <div class="row"><button id="logoutAll" class="sec">Keluar dari semua perangkat</button></div>
+    </section>
+
+    <!-- Harga -->
+    <section id="t-harga" class="card" hidden>
+      <h2>Harga &amp; kontak</h2>
+      <p class="muted" style="margin:0">Perubahan langsung tampil di situs dan di aplikasi (saat aplikasi dibuka berikutnya). Samakan juga harga produk di panel adhyradigitech.my.id.</p>
+      <h3 style="margin:16px 0 0">KeuanganKu</h3>
+      <label for="cHarga">Harga Premium</label>
+      <input id="cHarga" placeholder="Rp50.000">
+      <label for="cKet">Keterangan harga</label>
+      <input id="cKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="cWa">WhatsApp admin</label>
+      <input id="cWa" inputmode="tel" placeholder="6285882712202">
+      <label for="cToko">Link produk di toko Adhyra (kosongkan bila belum ada)</label>
+      <input id="cToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="kTrial">Lama uji coba Premium KeuanganKu (hari)</label>
+      <input id="kTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">FakturKu</h3>
+      <label for="fHarga">Harga Premium FakturKu</label>
+      <input id="fHarga" placeholder="Rp99.000">
+      <label for="fKet">Keterangan harga FakturKu</label>
+      <input id="fKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="fToko">Link produk FakturKu di toko Adhyra (opsional)</label>
+      <input id="fToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="fTrial">Lama uji coba Premium FakturKu (hari)</label>
+      <input id="fTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">KasirKu</h3>
+      <label for="sHarga">Harga Premium KasirKu</label>
+      <input id="sHarga" placeholder="Rp99.000">
+      <label for="sKet">Keterangan harga KasirKu</label>
+      <input id="sKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="sToko">Link produk KasirKu di toko Adhyra (opsional)</label>
+      <input id="sToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="sTrial">Lama uji coba Premium KasirKu (hari)</label>
+      <input id="sTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">StokKu</h3>
+      <label for="kHarga2">Harga Premium StokKu</label>
+      <input id="kHarga2" placeholder="Rp99.000">
+      <label for="kKet2">Keterangan harga StokKu</label>
+      <input id="kKet2" placeholder="sekali bayar, berlaku selamanya">
+      <label for="kToko2">Link produk StokKu di toko Adhyra (opsional)</label>
+      <input id="kToko2" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="kTrial2">Lama uji coba Premium StokKu (hari, dihitung sejak aplikasi pertama dibuka)</label>
+      <input id="kTrial2" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">HPPKu</h3>
+      <label for="hHarga">Harga Premium HPPKu</label>
+      <input id="hHarga" placeholder="Rp99.000">
+      <label for="hKet">Keterangan harga HPPKu</label>
+      <input id="hKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="hToko">Link produk HPPKu di toko Adhyra (opsional)</label>
+      <input id="hToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="hTrial">Lama uji coba Premium HPPKu (hari, dihitung sejak aplikasi pertama dibuka)</label>
+      <input id="hTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">AkuntansiKu</h3>
+      <label for="aHarga">Harga Premium AkuntansiKu</label>
+      <input id="aHarga" placeholder="Rp149.000">
+      <label for="aKet">Keterangan harga AkuntansiKu</label>
+      <input id="aKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="aToko">Link produk AkuntansiKu di toko Adhyra (opsional)</label>
+      <input id="aToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="aTrial">Lama uji coba Premium AkuntansiKu (hari, dihitung sejak aplikasi pertama dibuka)</label>
+      <input id="aTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <h3 style="margin:20px 0 0">AsetKu</h3>
+      <label for="eHarga">Harga Premium AsetKu</label>
+      <input id="eHarga" placeholder="Rp99.000">
+      <label for="eKet">Keterangan harga AsetKu</label>
+      <input id="eKet" placeholder="sekali bayar, berlaku selamanya">
+      <label for="eToko">Link produk AsetKu di toko Adhyra (opsional)</label>
+      <input id="eToko" inputmode="url" placeholder="https://adhyradigitech.my.id/…">
+      <label for="eTrial">Lama uji coba Premium AsetKu (hari, dihitung sejak aplikasi pertama dibuka)</label>
+      <input id="eTrial" type="number" min="0" max="365" inputmode="numeric" placeholder="7">
+      <p class="muted" style="margin-top:4px">Isi 0 untuk mematikan uji coba. Perubahan berlaku untuk pengguna yang baru mulai uji coba.</p>
+      <div class="row"><button id="saveCfg">Simpan</button></div>
+      <p id="cfgMsg"></p>
+    </section>
+  </div>
+</main>
+
+<script src="laporan.js"></script>
+<script>
+const PUB = 'YnJsi1IOB-rrGqkJbE_K0-sxnRNMbAtQyVoj5wMgJwc';
+const API = '../api/';
+const $ = id => document.getElementById(id);
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function store(k, v){ try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+let SESSION = null, priv = null, CFG = null;
+
+async function api(path, opt = {}){
+  const r = await fetch(API + path, { ...opt, headers: { 'authorization': 'Bearer ' + SESSION, 'content-type': 'application/json', ...(opt.headers||{}) } });
+  let d = null; try{ d = await r.json(); }catch(e){}
+  if (r.status === 401 && d && d.relogin) { store('kk_admin_sess', null); showLogin('Sesi berakhir. Silakan masuk lagi.'); }
+  if (!r.ok) throw new Error((d && d.error) || ('Gagal (' + r.status + ')'));
+  return d;
+}
+
+async function importKey(seed){
+  if (!crypto.subtle) throw new Error('Browser tidak mendukung. Pakai Chrome terbaru.');
+  const k = await crypto.subtle.importKey('jwk', {kty:'OKP', crv:'Ed25519', d:seed.trim(), x:PUB}, {name:'Ed25519'}, false, ['sign']);
+  const pub = await crypto.subtle.importKey('raw', Uint8Array.from(atob(PUB.replace(/-/g,'+').replace(/_/g,'/')+'='), c=>c.charCodeAt(0)), {name:'Ed25519'}, false, ['verify']);
+  const msg = new TextEncoder().encode('cek'), sig = await crypto.subtle.sign({name:'Ed25519'}, k, msg);
+  if (!(await crypto.subtle.verify({name:'Ed25519'}, pub, sig, msg))) throw new Error('Kunci rahasia tidak cocok.');
+  return k;
+}
+const APPS = {
+  keuanganku: { nama: 'KeuanganKu', pesan: 'KeuanganKu', awalan: 'KK1-', url: 'https://kelolakeuanganku.my.id',
+    cara: 'buka KeuanganKu > Pengaturan > Upgrade ke Premium > "Saya sudah punya kode"' },
+  fakturku: { nama: 'FakturKu', pesan: 'FakturKu', awalan: 'FK1-', url: 'https://kelolakeuanganku.my.id/fakturku/',
+    cara: 'buka FakturKu > Akun > Upgrade ke Premium > "Saya sudah punya kode"' },
+  kasirku: { nama: 'KasirKu', pesan: 'KasirKu', awalan: 'KS1-', url: 'https://kelolakeuanganku.my.id/kasirku/',
+    cara: 'buka KasirKu > Lainnya > Upgrade ke Premium > "Saya sudah punya kode"' },
+  stokku: { nama: 'StokKu', pesan: 'StokKu', awalan: 'SK1-', url: 'https://kelolakeuanganku.my.id/stokku/',
+    cara: 'buka StokKu > Pengaturan > StokKu Premium > "Sudah punya kode?"' },
+  hppku: { nama: 'HPPKu', pesan: 'HPPKu', awalan: 'HP1-', url: 'https://kelolakeuanganku.my.id/hppku/',
+    cara: 'buka HPPKu > Lainnya > Upgrade ke Premium > "Saya sudah punya kode", lalu isi email ini dan kodenya' },
+  akuntansiku: { nama: 'AkuntansiKu', pesan: 'AkuntansiKu', awalan: 'AK1-', url: 'https://kelolakeuanganku.my.id/akuntansiku/',
+    cara: 'buka AkuntansiKu > Lainnya > kartu Premium > "Saya sudah punya kode", lalu isi email ini dan kodenya' },
+  asetku: { nama: 'AsetKu', pesan: 'AsetKu', awalan: 'AS1-', url: 'https://kelolakeuanganku.my.id/asetku/',
+    cara: 'buka AsetKu > Lainnya > kartu Premium > "Saya sudah punya kode", lalu isi email ini dan kodenya' },
+};
+const appByCode = c => { c = String(c || ''); return c.startsWith('FK1-') ? APPS.fakturku : c.startsWith('KS1-') ? APPS.kasirku : c.startsWith('SK1-') ? APPS.stokku : c.startsWith('HP1-') ? APPS.hppku : c.startsWith('AK1-') ? APPS.akuntansiku : c.startsWith('AS1-') ? APPS.asetku : APPS.keuanganku; };
+const appOf = o => APPS[o && o.produk] || appByCode(o && o.code);
+async function sign(email, prod){
+  const a = APPS[prod] || APPS.keuanganku;
+  const msg = new TextEncoder().encode(a.pesan + '|premium|v1|' + email.trim().toLowerCase());
+  return a.awalan + b64u(await crypto.subtle.sign({name:'Ed25519'}, priv, msg));
+}
+
+function showLogin(msg){
+  SESSION = null;
+  $('login').hidden = false; $('app').hidden = true; $('logout').hidden = true;
+  if (load('kk_admin_key')) $('key').value = load('kk_admin_key');
+  $('loginMsg').innerHTML = msg ? '<span class="err">' + esc(msg) + '</span>' : '';
+}
+function showApp(){
+  $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+  loadCfg();
+}
+
+$('doLogin').onclick = async () => {
+  $('loginMsg').textContent = 'Memeriksa…'; $('doLogin').disabled = true;
+  try{
+    priv = await importKey($('key').value);
+    const r = await fetch(API + 'login', { method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ password: $('pw').value, otp: $('otp').value.trim() }) });
+    const d = await r.json().catch(() => ({}));
+    if (d.need_otp) {
+      $('otpBox').hidden = false; $('otp').focus();
+      $('loginMsg').innerHTML = '<span class="ok">Password benar. Masukkan kode OTP dari Google Authenticator.</span>';
+      return;
+    }
+    if (!r.ok) throw new Error(d.error || ('Gagal (' + r.status + ')'));
+    SESSION = d.session;
+    store('kk_admin_sess', SESSION); store('kk_admin_key', $('key').value.trim()); store('kk_admin_pw', null);
+    $('pw').value = ''; $('otp').value = ''; $('otpBox').hidden = true;
+    showApp();
+  }catch(e){
+    $('loginMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>';
+  }finally{ $('doLogin').disabled = false; }
+};
+$('logout').onclick = async () => {
+  try{ await api('logout', { method:'POST' }); }catch(e){}
+  store('kk_admin_sess', null); location.reload();
+};
+
+// Tab
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['kode','riwayat','statistik','harga','keamanan'].forEach(t => $('t-' + t).hidden = t !== b.dataset.t);
+  $('t-keamanan2').hidden = b.dataset.t !== 'keamanan';
+  if (b.dataset.t === 'keamanan') load2fa();
+  if (b.dataset.t === 'riwayat') loadOrders();
+  if (b.dataset.t === 'statistik') loadStats();
+  if (b.dataset.t === 'harga') loadCfg();
+});
+
+// Buat kode
+function waText(email, code){
+  const a = appByCode(code);
+  return `Terima kasih sudah membeli ${a.nama} Premium!\n\nKode Premium untuk ${email}:\n${code}\n\nCara aktivasi: ${a.cara}, lalu tempel kode di atas. Pastikan login Google dengan email yang sama.\n\n${a.url}`;
+}
+$('gen').onclick = async () => {
+  const email = $('email').value.trim().toLowerCase();
+  $('genMsg').textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('genMsg').innerHTML = '<span class="err">Email tidak valid.</span>'; return; }
+  $('gen').disabled = true;
+  try{
+    const prod = $('prod').value;
+    const code = await sign(email, prod);
+    $('outEmail').textContent = email + ' (' + APPS[prod].nama + ')'; $('code').dataset.email = email; $('code').value = code; $('out').hidden = false;
+    const harga = CFG ? (prod === 'fakturku' ? CFG.fk_harga : prod === 'kasirku' ? CFG.ks_harga : prod === 'stokku' ? CFG.sk_harga : prod === 'hppku' ? CFG.hp_harga : prod === 'akuntansiku' ? CFG.ak_harga : prod === 'asetku' ? CFG.as_harga : CFG.harga) : '';
+    await api('orders', { method:'POST', body: JSON.stringify({ email, code, catatan: $('note').value.trim(), harga }) });
+    $('genMsg').innerHTML = '<span class="ok">Kode dibuat & tersimpan di riwayat.</span>';
+    $('note').value = '';
+  }catch(e){
+    $('genMsg').innerHTML = '<span class="err">Kode dibuat, tapi gagal disimpan ke riwayat: ' + esc(e.message) + '</span>';
+  }finally{ $('gen').disabled = false; }
+};
+$('copy').onclick = async () => {
+  try{ await navigator.clipboard.writeText($('code').value); }catch(e){ $('code').select(); document.execCommand('copy'); }
+  $('genMsg').innerHTML = '<span class="ok">Kode disalin.</span>';
+};
+$('wa').onclick = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(waText($('code').dataset.email, $('code').value)); };
+
+// Riwayat
+let qTimer;
+$('q').oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(loadOrders, 350); };
+$('qProd').onchange = loadOrders;
+async function loadOrders(){
+  $('ordMsg').textContent = 'Memuat…';
+  try{
+    const list = await api('orders?q=' + encodeURIComponent($('q').value.trim()) + '&produk=' + $('qProd').value);
+    $('ordMsg').textContent = list.length ? list.length + ' kode' : 'Belum ada kode.';
+    $('orders').innerHTML = list.map((o, i) => `
+      <div class="ord">
+        <div class="top"><b>${esc(o.email)}</b><span class="muted">${esc(o.created)} WIB</span></div>
+        <div class="muted"><span class="pill">${esc(appOf(o).nama)}</span> <span class="pill">${esc(o.harga || '-')}</span> ${esc(o.catatan || '')}</div>
+        <code>${esc(o.code)}</code>
+        <button class="sm sec" data-c="${i}">Salin</button>
+        <button class="sm sec" data-w="${i}">Kirim ulang via WA</button>
+        <button class="sm sec" data-d="${i}" style="color:#B91C1C">Hapus</button>
+      </div>`).join('');
+    $('orders').querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
+      try{ await navigator.clipboard.writeText(list[b.dataset.c].code); b.textContent = 'Tersalin ✓'; }catch(e){}
+    });
+    $('orders').querySelectorAll('[data-d]').forEach(b => b.onclick = async () => {
+      const o = list[b.dataset.d];
+      if (!confirm('Hapus kode untuk ' + o.email + ' dari riwayat?\n\nKode tetap bisa dipakai pembeli; hanya catatannya yang dihapus (mis. kode uji coba).')) return;
+      try{ await api('orders?id=' + o.id, { method: 'DELETE' }); loadOrders(); }catch(e){ alert(e.message); }
+    });
+    $('orders').querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+      const o = list[b.dataset.w]; location.href = 'https://wa.me/?text=' + encodeURIComponent(waText(o.email, o.code));
+    });
+  }catch(e){ $('ordMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+}
+
+// Statistik
+async function loadStats(){
+  try{
+    const s = await api('stats');
+    $('sTotal').textContent = Number(s.unduhan_total).toLocaleString('id-ID');
+    $('sToday').textContent = Number(s.unduhan_hari_ini).toLocaleString('id-ID');
+    $('sSold').textContent = Number(s.penjualan_total).toLocaleString('id-ID');
+    $('sRev').textContent = rp(s.pendapatan_total);
+    $('sSoldM').textContent = Number(s.penjualan_bulan_ini).toLocaleString('id-ID');
+    $('sRevM').textContent = rp(s.pendapatan_bulan_ini);
+    const pp = s.per_produk || {};
+    $('sKK').textContent = pp.keuanganku ? pp.keuanganku.n + ' · ' + rp(pp.keuanganku.rp) : '–';
+    $('sFK').textContent = pp.fakturku ? pp.fakturku.n + ' · ' + rp(pp.fakturku.rp) : '–';
+    $('sFkTotal').textContent = Number(s.fk_unduhan_total || 0).toLocaleString('id-ID');
+    $('sFkToday').textContent = Number(s.fk_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    $('sKS').textContent = pp.kasirku ? pp.kasirku.n + ' · ' + rp(pp.kasirku.rp) : '–';
+    $('sKsTotal').textContent = Number(s.ks_unduhan_total || 0).toLocaleString('id-ID');
+    $('sKsToday').textContent = Number(s.ks_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    $('sSK').textContent = pp.stokku ? pp.stokku.n + ' · ' + rp(pp.stokku.rp) : '–';
+    $('sSkTotal').textContent = Number(s.sk_unduhan_total || 0).toLocaleString('id-ID');
+    $('sSkToday').textContent = Number(s.sk_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    $('sHP').textContent = pp.hppku ? pp.hppku.n + ' · ' + rp(pp.hppku.rp) : '–';
+    $('sHpTotal').textContent = Number(s.hp_unduhan_total || 0).toLocaleString('id-ID');
+    $('sHpToday').textContent = Number(s.hp_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    $('sAK').textContent = pp.akuntansiku ? pp.akuntansiku.n + ' · ' + rp(pp.akuntansiku.rp) : '–';
+    $('sAkTotal').textContent = Number(s.ak_unduhan_total || 0).toLocaleString('id-ID');
+    $('sAkToday').textContent = Number(s.ak_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    $('sAS').textContent = pp.asetku ? pp.asetku.n + ' · ' + rp(pp.asetku.rp) : '–';
+    $('sAsTotal').textContent = Number(s.as_unduhan_total || 0).toLocaleString('id-ID');
+    $('sAsToday').textContent = Number(s.as_unduhan_hari_ini || 0).toLocaleString('id-ID');
+    // 30 hari terakhir, termasuk hari tanpa unduhan
+    const map = Object.fromEntries(s.unduhan_harian.map(d => [d.day, d.n]));
+    const days = [];
+    for (let i = 29; i >= 0; i--){
+      const d = new Date(Date.now() + 7*3600e3 - i*864e5).toISOString().slice(0,10);
+      days.push([d, map[d] || 0]);
+    }
+    const max = Math.max(1, ...days.map(d => d[1]));
+    $('chart').innerHTML = days.map(([d, n]) =>
+      `<div style="height:${Math.round(n / max * 100)}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${n}"></div>`).join('');
+    const top = Math.max(0, ...days.map(d => d[1]));
+    $('chartNote').textContent = top ? 'Tertinggi: ' + top.toLocaleString('id-ID') + ' unduhan/hari. Sentuh batang untuk melihat angka.' : 'Belum ada unduhan dalam 30 hari terakhir.';
+  }catch(e){ $('chartNote').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+  loadTrials();
+}
+
+async function loadTrials(){
+  await loadTrialsOf('', 'trialNote', 'trialList');
+  await loadTrialsOf('ks', 'trialNoteS', 'trialListS');
+  await loadTrialsOf('kk', 'trialNoteK', 'trialListK');
+}
+async function loadTrialsOf(app, noteId, listId){
+  try{
+    const list = await api(app ? 'trials?app=' + app : 'trials');
+    const now = Date.now();
+    const tgl = ms => new Date(ms + 7*3600e3).toISOString().slice(0,10).split('-').reverse().join('/');
+    const aktif = list.filter(t => t.ends > now).length, beli = list.filter(t => t.beli > 0).length;
+    $(noteId).textContent = list.length
+      ? list.length + ' pengguna · ' + aktif + ' masih aktif · ' + beli + ' sudah membeli Premium'
+      : 'Belum ada yang mencoba Premium.';
+    $(listId).innerHTML = list.slice(0, 100).map(t => {
+      const st = t.beli > 0 ? '<span class="pill" style="background:#DCFCE7;color:#166534">Sudah beli</span>'
+        : t.ends > now ? '<span class="pill">Aktif s/d ' + tgl(t.ends) + '</span>'
+        : '<span class="pill" style="background:#FEE2E2;color:#991B1B">Berakhir ' + tgl(t.ends) + '</span>';
+      return '<div class="ord"><div class="top"><div><b>' + esc(t.email) + '</b><div class="muted">Mulai ' + tgl(t.started) + ' · ' + t.days + ' hari' +
+        (app ? '' : ' · ' + (t.link || 0) + ' link tagihan') + '</div></div><div>' + st + '</div></div></div>';
+    }).join('');
+  }catch(e){ $(noteId).innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+}
+
+// Laporan Excel
+const ymd = d => d.toISOString().slice(0, 10);
+function period(){
+  const now = new Date(Date.now() + 7*3600e3), y = now.getUTCFullYear(), m = now.getUTCMonth();
+  const BL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const fmt = s => { const [a,b,c] = s.split('-').map(Number); return c + ' ' + BL[b-1] + ' ' + a; };
+  switch ($('per').value){
+    case 'bulan': return { from: ymd(new Date(Date.UTC(y, m, 1))), to: ymd(new Date(Date.UTC(y, m + 1, 0))), label: BL[m] + ' ' + y, file: `${y}-${String(m+1).padStart(2,'0')}` };
+    case 'lalu': { const d = new Date(Date.UTC(y, m - 1, 1)); return { from: ymd(d), to: ymd(new Date(Date.UTC(y, m, 0))), label: BL[d.getUTCMonth()] + ' ' + d.getUTCFullYear(), file: ymd(d).slice(0, 7) }; }
+    case 'tahun': return { from: `${y}-01-01`, to: `${y}-12-31`, label: 'Tahun ' + y, file: String(y) };
+    case 'semua': return { from: '', to: '', label: 'Semua data', file: 'semua' };
+    default: {
+      const f = $('pFrom').value, t = $('pTo').value;
+      if (!f || !t) return null;
+      return { from: f, to: t, label: fmt(f) + ' – ' + fmt(t), file: f + '_' + t };
+    }
+  }
+}
+$('per').onchange = () => { $('perCustom').hidden = $('per').value !== 'pilih'; };
+$('xls').onclick = async () => {
+  const p = period();
+  if (!p) { $('xlsMsg').innerHTML = '<span class="err">Pilih tanggal dari & sampai.</span>'; return; }
+  $('xls').disabled = true; $('xlsMsg').textContent = 'Menyiapkan laporan…';
+  try{
+    const data = await api(`report?from=${p.from}&to=${p.to}`);
+    const blob = KKLaporan.build(data, p.label, p.from, p.to);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `Laporan-KeuanganKu-Premium-${p.file}.xlsx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    $('xlsMsg').innerHTML = `<span class="ok">Laporan ${esc(p.label)} diunduh (${data.orders.length} penjualan).</span>`;
+  }catch(e){ $('xlsMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+  finally{ $('xls').disabled = false; }
+};
+
+// Harga & kontak
+async function loadCfg(){
+  try{
+    const r = await fetch(API + 'config', { cache: 'no-store' }); CFG = await r.json();
+    $('cHarga').value = CFG.harga || ''; $('cKet').value = CFG.keterangan_harga || '';
+    $('cWa').value = CFG.whatsapp_admin || ''; $('cToko').value = CFG.link_toko || '';
+    $('fHarga').value = CFG.fk_harga || ''; $('fKet').value = CFG.fk_keterangan_harga || ''; $('fToko').value = CFG.fk_link_toko || '';
+    $('fTrial').value = CFG.fk_trial_hari != null ? CFG.fk_trial_hari : '7';
+    $('kTrial').value = CFG.kk_trial_hari != null ? CFG.kk_trial_hari : '7';
+    $('sHarga').value = CFG.ks_harga || ''; $('sKet').value = CFG.ks_keterangan_harga || ''; $('sToko').value = CFG.ks_link_toko || '';
+    $('sTrial').value = CFG.ks_trial_hari != null ? CFG.ks_trial_hari : '7';
+    $('kHarga2').value = CFG.sk_harga || ''; $('kKet2').value = CFG.sk_keterangan_harga || ''; $('kToko2').value = CFG.sk_link_toko || '';
+    $('kTrial2').value = CFG.sk_trial_hari != null ? CFG.sk_trial_hari : '7';
+    $('hHarga').value = CFG.hp_harga || ''; $('hKet').value = CFG.hp_keterangan_harga || ''; $('hToko').value = CFG.hp_link_toko || '';
+    $('hTrial').value = CFG.hp_trial_hari != null ? CFG.hp_trial_hari : '7';
+    $('aHarga').value = CFG.ak_harga || ''; $('aKet').value = CFG.ak_keterangan_harga || ''; $('aToko').value = CFG.ak_link_toko || '';
+    $('aTrial').value = CFG.ak_trial_hari != null ? CFG.ak_trial_hari : '7';
+    $('eHarga').value = CFG.as_harga || ''; $('eKet').value = CFG.as_keterangan_harga || ''; $('eToko').value = CFG.as_link_toko || '';
+    $('eTrial').value = CFG.as_trial_hari != null ? CFG.as_trial_hari : '7';
+  }catch(e){}
+}
+$('saveCfg').onclick = async () => {
+  $('cfgMsg').textContent = '';
+  const wa = $('cWa').value.replace(/\D/g, '').replace(/^0/, '62');
+  const body = { harga: $('cHarga').value, keterangan_harga: $('cKet').value, whatsapp_admin: wa, link_toko: $('cToko').value,
+    fk_harga: $('fHarga').value, fk_keterangan_harga: $('fKet').value, fk_link_toko: $('fToko').value,
+    fk_trial_hari: String(Math.max(0, Math.min(365, parseInt($('fTrial').value, 10) || 0))),
+    kk_trial_hari: String(Math.max(0, Math.min(365, parseInt($('kTrial').value, 10) || 0))),
+    ks_harga: $('sHarga').value, ks_keterangan_harga: $('sKet').value, ks_link_toko: $('sToko').value,
+    ks_trial_hari: String(Math.max(0, Math.min(365, parseInt($('sTrial').value, 10) || 0))),
+    sk_harga: $('kHarga2').value, sk_keterangan_harga: $('kKet2').value, sk_link_toko: $('kToko2').value,
+    sk_trial_hari: String(Math.max(0, Math.min(365, parseInt($('kTrial2').value, 10) || 0))),
+    hp_harga: $('hHarga').value, hp_keterangan_harga: $('hKet').value, hp_link_toko: $('hToko').value,
+    hp_trial_hari: String(Math.max(0, Math.min(365, parseInt($('hTrial').value, 10) || 0))),
+    ak_harga: $('aHarga').value, ak_keterangan_harga: $('aKet').value, ak_link_toko: $('aToko').value,
+    ak_trial_hari: String(Math.max(0, Math.min(365, parseInt($('aTrial').value, 10) || 0))),
+    as_harga: $('eHarga').value, as_keterangan_harga: $('eKet').value, as_link_toko: $('eToko').value,
+    as_trial_hari: String(Math.max(0, Math.min(365, parseInt($('eTrial').value, 10) || 0))) };
+  if (!body.harga.trim() || !body.fk_harga.trim() || !body.ks_harga.trim() || !body.sk_harga.trim() || !body.hp_harga.trim() || !body.ak_harga.trim() || !body.as_harga.trim()) { $('cfgMsg').innerHTML = '<span class="err">Harga semua aplikasi wajib diisi.</span>'; return; }
+  try{
+    CFG = await api('config', { method:'POST', body: JSON.stringify(body) });
+    $('cWa').value = CFG.whatsapp_admin;
+    $('cfgMsg').innerHTML = '<span class="ok">Tersimpan. Situs & aplikasi memakai harga baru dalam ±1 menit.</span>';
+  }catch(e){ $('cfgMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+};
+
+// Keamanan: 2FA
+async function load2fa(){
+  $('faMsg').textContent = '';
+  try{
+    const d = await api('2fa');
+    $('faStatus').innerHTML = d.on ? '<span class="ok">✅ 2FA aktif</span>' : '<span class="err">⚠️ 2FA belum aktif</span>';
+    $('faOn').hidden = !d.on; $('faOff').hidden = d.on; $('faSetup').hidden = true;
+  }catch(e){ $('faMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+}
+$('faStart').onclick = async () => {
+  try{
+    const d = await api('2fa/setup', { method:'POST' });
+    $('faSecret').value = d.secret.replace(/(.{4})/g, '$1 ').trim();
+    $('faLink').href = d.uri; $('faSetup').hidden = false; $('faCode').value = '';
+  }catch(e){ $('faMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+};
+$('faCopy').onclick = async () => { try{ await navigator.clipboard.writeText($('faSecret').value.replace(/\s/g,'')); $('faMsg').innerHTML = '<span class="ok">Kunci disalin.</span>'; }catch(e){} };
+$('faEnable').onclick = async () => {
+  try{
+    await api('2fa/enable', { method:'POST', body: JSON.stringify({ otp: $('faCode').value }) });
+    $('faMsg').innerHTML = '<span class="ok">2FA aktif. Mulai sekarang masuk panel butuh kode OTP.</span>';
+    await load2fa();
+    $('faMsg').innerHTML = '<span class="ok">2FA aktif. Mulai sekarang masuk panel butuh kode OTP.</span>';
+  }catch(e){ $('faMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+};
+$('faDisable').onclick = async () => {
+  if (!confirm('Matikan 2FA? Panel admin hanya dilindungi password.')) return;
+  try{
+    await api('2fa/disable', { method:'POST', body: JSON.stringify({ otp: $('faOffCode').value }) });
+    $('faOffCode').value = ''; await load2fa();
+    $('faMsg').innerHTML = '<span class="ok">2FA dimatikan.</span>';
+  }catch(e){ $('faMsg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+};
+$('logoutAll').onclick = async () => {
+  if (!confirm('Keluar dari panel admin di SEMUA perangkat, termasuk perangkat ini?')) return;
+  try{ await api('logout?all=1', { method:'POST' }); }catch(e){}
+  store('kk_admin_sess', null); location.reload();
+};
+
+// Masuk otomatis bila sesi masih berlaku
+(async () => {
+  const sess = load('kk_admin_sess'), key = load('kk_admin_key');
+  if (!sess || !key) { showLogin(); return; }
+  try{ priv = await importKey(key); SESSION = sess; await api('ping'); showApp(); }
+  catch(e){ if (!$('login').hidden) return; showLogin(); }
+})();
+</script>
+</body>
+</html>
