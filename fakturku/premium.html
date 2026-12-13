@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FakturKu Premium</title>
+<meta name="description" content="FakturKu Premium: dokumen tanpa batas, multi usaha, tanpa watermark, sinkron & Excel. Sekali bayar, selamanya.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--brand:#1D4ED8;--deep:#172554;--ink:#0F172A;--muted:#5B6478;--line:#E2E8F0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#F5F7FB;line-height:1.6}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--line);background:#fff}nav div{max-width:960px;margin:0 auto;padding:0 20px;display:flex;align-items:center;height:60px}
+nav a{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}nav img{width:32px;height:32px;border-radius:9px}
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:17px;margin:0 0 28px;max-width:620px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.plan.pro{border:2px solid var(--brand);position:relative}
+.tag{position:absolute;top:-12px;right:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.plan h2{margin:0;font-size:20px}.price{font-size:34px;font-weight:800;margin:6px 0 2px}.price small{font-size:14px;color:var(--muted);font-weight:500}
+ul{list-style:none;padding:0;margin:16px 0 0}li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+li:before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:#DBE5FD}
+.pro li:before{background:var(--brand)}
+li.no{color:#9AA8A5}li.no:before{background:#EEF1F6}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:20px}
+.card h2{margin:0 0 8px;font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.email{display:flex;gap:8px;margin:10px 0 4px}.email input{flex:1;font:inherit;padding:12px 14px;border:1px solid #CBD5E1;border-radius:12px}
+ol{padding-left:20px;margin:8px 0 0}ol li{padding:4px 0}ol li:before{display:none}
+.muted{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 20px 36px;color:var(--muted);font-size:14px;text-align:center}footer a{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div><a href="./"><img src="logo.png" alt="">FakturKu</a></div></nav>
+<main>
+  <h1>FakturKu Premium</h1>
+  <p class="lead">Sekali bayar, dipakai selamanya. Satu pembelian berlaku untuk semua perangkat yang memakai akun Google yang sama — HP, tablet, maupun PC.</p>
+
+  <div class="plans">
+    <div class="plan">
+      <h2>Gratis</h2>
+      <div class="price">Rp0</div>
+      <ul>
+        <li>Penawaran, PO, surat jalan, invoice &amp; kwitansi</li>
+        <li>10 dokumen per bulan</li>
+        <li>PPN &amp; PPh 23, terbilang otomatis</li>
+        <li>Logo, tanda tangan, stempel &amp; QRIS</li>
+        <li>Pengingat jatuh tempo &amp; tagih via WhatsApp</li>
+        <li>Katalog barang &amp; stok sederhana</li>
+        <li class="no">Tulisan "Dibuat dengan FakturKu" di PDF</li>
+        <li class="no">Sinkron Google Spreadsheet</li>
+        <li class="no">Laporan Excel</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <span class="tag">Paling lengkap</span>
+      <h2>Premium</h2>
+      <div class="price"><span class="cfg-harga">Rp99.000</span> <small>sekali bayar</small></div>
+      <ul>
+        <li>Semua fitur Gratis</li>
+        <li>Dokumen tanpa batas</li>
+        <li>PDF bersih tanpa watermark</li>
+        <li>Beberapa usaha dalam satu akun</li>
+        <li>3 template &amp; 7 warna dokumen</li>
+        <li>Sinkron Google Spreadsheet, pakai di beberapa HP</li>
+        <li>Invoice berulang otomatis tiap bulan</li>
+        <li>Laporan Excel penjualan &amp; piutang</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara membeli</h2>
+    <p class="muted" style="margin:0">Masukkan <b>email Google yang dipakai login di aplikasi FakturKu</b>. Kode Premium hanya berlaku untuk email ini.</p>
+    <div class="email"><input id="email" type="email" inputmode="email" placeholder="nama@gmail.com" autocomplete="email"></div>
+    <div class="btns">
+      <a class="btn" id="buy" href="#">Beli sekarang · QRIS / VA / minimarket</a>
+      <a class="btn ghost" id="wa" href="#" hidden>Beli via WhatsApp admin</a>
+    </div>
+    <p class="muted" id="emailHint"></p>
+  </div>
+
+  <div class="card">
+    <h2>Setelah membayar</h2>
+    <ol>
+      <li>Kode Premium dikirim ke email Anda (atau via WhatsApp). Bentuknya seperti <code>FK1-…</code></li>
+      <li>Buka FakturKu → <b>Akun</b> → <b>Upgrade ke Premium</b> → <b>Saya sudah punya kode</b>.</li>
+      <li>Pastikan sudah login Google dengan email yang sama, lalu tempel kode dan ketuk <b>Aktifkan</b>.</li>
+      <li>Di HP / PC lain: cukup login dengan akun Google yang sama — Premium aktif otomatis.</li>
+    </ol>
+  </div>
+</main>
+<footer><a href="./">Beranda</a> · <a href="privacy.html">Kebijakan Privasi</a> · <a href="terms.html">Syarat &amp; Ketentuan</a><br>© 2026 PT Adhyra Digital Technology</footer>
+<script>
+// Harga, WhatsApp admin & link toko diatur di panel admin (/admin/).
+let HARGA = 'Rp99.000', STORE_URL = '', WA_NUMBER = '6285882712202';
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search).get('email');
+if (q) $('email').value = q;
+function email(){ return $('email').value.trim().toLowerCase(); }
+function valid(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+function need(ev){
+  if (!valid(email())) { ev.preventDefault(); $('emailHint').innerHTML = '<b style="color:#B91C1C">Isi email Google Anda dulu.</b>'; $('email').focus(); return false; }
+  return true;
+}
+function apply(){
+  document.querySelectorAll('.cfg-harga').forEach(e => e.textContent = HARGA);
+  $('buy').hidden = !STORE_URL;
+  $('buy').href = STORE_URL || '#';
+  $('wa').hidden = !WA_NUMBER;
+  $('wa').classList.toggle('ghost', !!STORE_URL);   // WhatsApp jadi tombol utama bila belum ada toko
+}
+$('buy').addEventListener('click', ev => { if (!need(ev)) return; ev.preventDefault();
+  try{ navigator.clipboard.writeText(email()); }catch(e){}
+  alert('Email ' + email() + ' sudah disalin.\nTempel di kolom email saat checkout.');
+  location.href = STORE_URL; });
+$('wa').addEventListener('click', ev => { if (!need(ev)) return; ev.preventDefault();
+  const t = 'Halo, saya ingin membeli FakturKu Premium (' + HARGA + ').\nEmail Google: ' + email();
+  location.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t); });
+apply();
+fetch('/api/config', {cache:'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); })
+  .catch(() => fetch('/config.json', {cache:'no-store'}).then(r => r.json())).then(c => {
+  if (c.fk_harga) HARGA = String(c.fk_harga);
+  if (c.fk_keterangan_harga) document.querySelectorAll('.cfg-ket').forEach(e => e.textContent = c.fk_keterangan_harga);
+  STORE_URL = String(c.fk_link_toko || '').trim();
+  WA_NUMBER = String(c.whatsapp_admin || '').replace(/\D/g, '').replace(/^0/, '62');
+  apply();
+}).catch(() => {});
+</script>
+</body>
+</html>

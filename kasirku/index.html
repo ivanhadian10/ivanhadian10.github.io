@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KasirKu — Aplikasi kasir warung &amp; UMKM</title>
+<meta name="description" content="Aplikasi kasir untuk warung, toko kelontong dan UMKM: jual cepat, stok, kasbon pelanggan, struk printer Bluetooth, laporan laba. Untuk Android, iPhone dan laptop.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:title" content="KasirKu — Aplikasi kasir warung &amp; UMKM">
+<meta property="og:description" content="Jual cepat, stok, kasbon, struk Bluetooth, laporan laba. Bisa tanpa internet.">
+<meta property="og:image" content="https://kelolakeuanganku.my.id/kasirku/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{--brand:#0F766E;--brand2:#14B8A6;--deep:#0B3B37;--ink:#13201E;--muted:#5B6B68;--bg:#F4F7F6;--card:#fff;--line:#E2EAE8;--warn:#C2410C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(244,247,246,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
+nav .links a.cta{color:#fff;background:var(--brand);padding:8px 16px;border-radius:999px;font-weight:600;white-space:nowrap}
+@media(max-width:720px){nav .links a:not(.cta){display:none}}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero{padding-top:36px}.hero .wrap{grid-template-columns:1fr}.phone{margin:8px auto 0}}
+.pill{display:inline-block;background:#DDF3EF;color:var(--deep);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;margin:16px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--brand)}
+.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#0C5F58}
+.btn.ghost{border-color:var(--brand);color:var(--brand);background:#fff}
+.btn svg{width:20px;height:20px}
+@media(max-width:480px){.btns .btn{flex:1 1 100%}}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* Mockup HP: layar kasir */
+.phone{width:290px;border-radius:38px;background:#0E1716;padding:12px;box-shadow:0 30px 60px -20px rgba(11,59,55,.45)}
+.screen{border-radius:28px;background:#F3F6F5;padding:18px 14px 16px;min-height:520px;display:flex;flex-direction:column}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sc-top b{font-size:17px}.sc-top small{display:block;color:var(--muted);font-size:11px}
+.dot{width:30px;height:30px;border-radius:50%;background:#DDF3EF}
+.bal{background:var(--brand);color:#fff;border-radius:20px;padding:14px 16px}
+.bal small{opacity:.85;font-size:11px}.bal .big{font-size:24px;font-weight:800;margin:2px 0 10px}
+.bal .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bal .row div{background:rgba(255,255,255,.14);border-radius:12px;padding:7px 10px;font-size:11px}
+.bal .row b{display:block;font-size:13px}
+.search{background:#fff;border-radius:12px;padding:8px 12px;font-size:11px;color:var(--muted);margin:12px 0 10px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.prods div{background:#fff;border-radius:14px;padding:8px 6px;text-align:center;font-size:10px;line-height:1.3}
+.prods i{display:block;width:34px;height:34px;margin:0 auto 5px;border-radius:10px;font-style:normal;font-weight:800;font-size:15px;line-height:34px}
+.prods em{display:block;font-style:normal;color:var(--brand);font-weight:700}
+.prods .q{position:relative}
+.prods .q:after{content:"2";position:absolute;top:4px;right:6px;background:var(--brand);color:#fff;border-radius:999px;font-size:9px;width:16px;height:16px;line-height:16px}
+.cart{margin-top:auto;background:var(--deep);color:#fff;border-radius:16px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.cart b{display:block;font-size:15px}.cart span{background:var(--brand2);color:var(--deep);font-weight:800;padding:6px 12px;border-radius:10px}
+
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 30px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.card h3{margin:12px 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.ic{width:44px;height:44px;border-radius:13px;background:#DDF3EF;display:grid;place-items:center}
+.ic svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.duo{background:var(--deep);color:#E7F5F2;border-radius:28px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.duo h2{color:#fff}.duo p{color:#B7DCD5;margin:0}
+.duo ul{margin:0;padding:0;list-style:none}
+.duo li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+.duo li:last-child{border:0}
+.duo li:before{content:"";position:absolute;left:0;top:14px;width:18px;height:18px;border-radius:50%;background:var(--brand2)}
+@media(max-width:860px){.duo{grid-template-columns:1fr;padding:28px}}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.plans{grid-template-columns:1fr}}
+.plan h3{margin:0 0 4px;font-size:20px}
+.plan .price{font-size:30px;font-weight:800;margin:6px 0 2px}
+.plan .price small{display:block;font-size:14px;font-weight:500;color:var(--muted);line-height:1.4}
+.plan ul{margin:14px 0 18px;padding:0;list-style:none}
+.plan li{padding:6px 0 6px 28px;position:relative;font-size:15px}
+.plan li:before{content:"✓";position:absolute;left:0;top:6px;color:var(--brand);font-weight:800}
+.plan li.no{color:var(--muted)}
+.plan li.no:before{content:"–";color:#9AA8A5}
+.plan.pro{border:2px solid var(--brand);position:relative}
+.plan.pro .tag{position:absolute;top:-13px;right:20px;background:#F59E0B;color:#111;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan .btn{width:100%}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.panel ol{margin:0;padding-left:22px}.panel li{margin:6px 0}
+
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between}
+footer a{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">KasirKu</a>
+  <div class="links">
+    <a href="#fitur">Fitur</a>
+    <a href="#harga">Harga</a>
+    <a href="#pasang">Cara pasang</a>
+    <a href="#faq">FAQ</a>
+    <a class="cta" href="app/">Buka aplikasi</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Android · iPhone · Laptop</span>
+    <h1>Kasir warung &amp; UMKM, <span>cukup dari HP.</span></h1>
+    <p class="lead">Jual cepat, stok otomatis berkurang, kasbon pelanggan tercatat, struk langsung tercetak ke printer Bluetooth. Laporan omzet dan laba harian tanpa hitung manual — bisa dipakai tanpa internet.</p>
+    <div class="btns">
+      <a class="btn primary" href="../api/dl?app=ks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Download APK Android
+      </a>
+      <a class="btn ghost" href="app/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+        Buka versi web
+      </a>
+    </div>
+    <p class="small">Gratis dipakai, tanpa iklan. <a href="#harga">Premium</a> <span class="cfg-harga">Rp99.000</span> sekali bayar — <span class="cfg-trial-txt">coba gratis <span class="cfg-trial">7</span> hari</span>.</p>
+  </div>
+
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div class="sc-top"><div><small>Kasir · Shift pagi</small><b>Warung Bu Sri</b></div><span class="dot"></span></div>
+    <div class="bal"><small>Penjualan hari ini</small><div class="big">Rp 1.845.000</div>
+      <div class="row"><div>Transaksi<b>64</b></div><div>Laba kotor<b>Rp 312 rb</b></div></div></div>
+    <div class="search">🔍  Cari produk atau scan…</div>
+    <div class="prods">
+      <div class="q"><i style="background:#FDE7D2;color:#C2410C">B</i>Beras 5kg<em>72.000</em></div>
+      <div><i style="background:#DDF3EF;color:#0F766E">M</i>Minyak 1L<em>18.500</em></div>
+      <div class="q"><i style="background:#E3E8FB;color:#3B4FC4">G</i>Gula 1kg<em>17.000</em></div>
+      <div><i style="background:#FBE3EC;color:#B4235A">T</i>Telur /kg<em>28.000</em></div>
+      <div><i style="background:#FFF3C4;color:#8A6100">K</i>Kopi sachet<em>1.500</em></div>
+      <div><i style="background:#E5F4DA;color:#3F7A18">S</i>Sabun<em>4.000</em></div>
+    </div>
+    <div class="cart"><div>4 barang<b>Rp 178.000</b></div><span>Bayar</span></div>
+  </div></div>
+</div></header>
+
+<section id="fitur"><div class="wrap">
+  <h2>Semua yang dibutuhkan warung &amp; toko</h2>
+  <p class="sub">Dibuat untuk kasir sehari-hari: cepat dipakai saat pembeli antre, jelas saat tutup toko.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></div><h3>Jual cepat</h3><p>Ketuk produk atau scan barcode pakai kamera HP, lalu bayar. Ada barang lepas, timbangan per kg, dan satuan seperti pcs, renteng, dus.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12V7l-8-4-8 4v10l8 4 3-1.5"/><path d="M4 7l8 4 8-4M12 11v10M17 17h5M19.5 14.5v5"/></svg></div><h3>Harga grosir</h3><p>Harga otomatis turun saat beli banyak, misalnya 1 dus lebih murah dari 12 pcs. Cocok untuk warung yang juga melayani grosir.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Stok &amp; stok masuk</h3><p>Stok berkurang otomatis setiap penjualan. Catat barang masuk dari supplier, dapat pengingat saat stok menipis.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><h3>Kasbon pelanggan</h3><p>Catat utang pelanggan, cicilan, dan sisa tagihan. Kirim pengingat tagihan lewat WhatsApp dengan sekali ketuk.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></div><h3>Struk Bluetooth</h3><p>Cetak langsung ke printer thermal 58/80mm tanpa aplikasi tambahan. Struk juga bisa dikirim lewat WhatsApp atau PDF.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><h3>Tunai, QRIS, transfer</h3><p>Hitung kembalian otomatis, tampilkan QRIS toko ke pembeli, dan pisahkan laporan per metode bayar.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Laporan &amp; laba</h3><p>Omzet, laba kotor, produk terlaris, pengeluaran toko, dan laba bersih per hari atau bulan. Ekspor PDF &amp; Excel.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Akun kasir &amp; PIN</h3><p>Karyawan masuk dengan PIN sendiri, hak akses diatur pemilik. Batal/retur, diskon, dan tutup kasir tercatat rapi.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="duo">
+    <div>
+      <h2>Data toko aman di Google milik Anda</h2>
+      <p>Semua transaksi tersimpan di HP dan bisa dicerminkan otomatis ke Google Sheet di akun Google Anda sendiri. Foto produk tersimpan di Google Drive. Ganti HP atau pindah ke laptop? Login lagi, data kembali.</p>
+    </div>
+    <ul>
+      <li>Tetap jalan tanpa internet</li>
+      <li>Google Sheet bisa dibuka langsung oleh pemilik</li>
+      <li>Tidak ada server pihak ketiga yang menyimpan data penjualan</li>
+      <li>Backup file kapan saja</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="harga"><div class="wrap">
+  <h2>Gratis atau Premium</h2>
+  <p class="sub">Mulai gratis. Upgrade saat toko makin ramai — sekali bayar, berlaku selamanya.</p>
+  <div class="plans">
+    <div class="card plan">
+      <h3>Gratis</h3>
+      <div class="price">Rp0 <small>selamanya</small></div>
+      <ul>
+        <li>Kasir, stok, kasbon &amp; struk</li>
+        <li>Printer Bluetooth, WhatsApp &amp; QRIS</li>
+        <li>Laporan omzet &amp; laba kotor</li>
+        <li>Maks. 30 produk</li>
+        <li>1 pengguna (pemilik)</li>
+        <li class="no">Akun kasir dengan PIN</li>
+        <li class="no">Google Sheet &amp; foto Drive</li>
+        <li class="no">Laporan PDF/Excel &amp; laba bersih</li>
+      </ul>
+      <a class="btn ghost" href="../api/dl?app=ks">Download gratis</a>
+    </div>
+    <div class="card plan pro">
+      <span class="tag cfg-trial-txt">Coba gratis <span class="cfg-trial">7</span> hari</span>
+      <h3>Premium</h3>
+      <div class="price"><span class="cfg-harga">Rp99.000</span> <small class="cfg-ket">sekali bayar, berlaku selamanya</small></div>
+      <ul>
+        <li>Semua fitur Gratis</li>
+        <li>Produk tanpa batas</li>
+        <li>Akun kasir/karyawan dengan PIN &amp; hak akses</li>
+        <li>Cermin otomatis ke Google Sheet</li>
+        <li>Foto produk di Google Drive</li>
+        <li>Laporan PDF &amp; Excel</li>
+        <li>Pengeluaran toko &amp; laba bersih</li>
+      </ul>
+      <a class="btn primary" href="premium.html">Beli Premium</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="pasang"><div class="wrap">
+  <h2>Cara pasang</h2>
+  <p class="sub">Pilih perangkat Anda.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="android">Android</button>
+    <button role="tab" aria-selected="false" data-t="iphone">iPhone / iPad</button>
+    <button role="tab" aria-selected="false" data-t="pc">Laptop / PC</button>
+  </div>
+  <div class="card">
+    <div class="panel on" id="android"><ol>
+      <li>Ketuk <a href="../api/dl?app=ks">Download APK Android</a>.</li>
+      <li>Buka file <b>KasirKu.apk</b> dari notifikasi atau folder Download.</li>
+      <li>Jika diminta, izinkan <b>Instal aplikasi tidak dikenal</b> untuk browser Anda.</li>
+      <li>Di HP Samsung, matikan sementara <b>Auto Blocker</b> (Pengaturan → Keamanan dan privasi).</li>
+      <li>Ketuk <b>Instal</b>, buka KasirKu, lalu isi nama toko dan PIN pemilik.</li>
+    </ol><p class="small">Untuk cetak struk, nyalakan Bluetooth dan pasangkan printer thermal di pengaturan HP, lalu pilih di KasirKu → Lainnya → Printer struk.</p></div>
+    <div class="panel" id="iphone"><ol>
+      <li>Buka <a href="app/">kelolakeuanganku.my.id/kasirku/app</a> di <b>Safari</b>.</li>
+      <li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li>
+      <li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li>
+      <li>Buka KasirKu dari layar utama. Masuk dengan Google agar data tersimpan aman.</li>
+    </ol><p class="small">Struk dicetak lewat AirPrint atau dibagikan sebagai PDF/WhatsApp.</p></div>
+    <div class="panel" id="pc"><ol>
+      <li>Buka <a href="app/">kelolakeuanganku.my.id/kasirku/app</a> di <b>Chrome</b> atau <b>Edge</b>.</li>
+      <li>Klik ikon <b>Instal</b> di ujung kanan kolom alamat.</li>
+      <li>KasirKu muncul di menu Start / Desktop seperti aplikasi biasa.</li>
+    </ol><p class="small">Struk dicetak ke printer yang terpasang di laptop (termasuk printer thermal USB).</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Pertanyaan umum</h2>
+  <details><summary>Apakah KasirKu gratis?</summary><p>Ya. Versi gratis bisa dipakai selamanya tanpa iklan, untuk maksimal 30 produk dengan 1 pengguna. Untuk produk tanpa batas, akun kasir, Google Sheet, dan laporan PDF/Excel tersedia <a href="#harga">Premium <span class="cfg-harga">Rp99.000</span> sekali bayar</a>.</p></details>
+  <details><summary>Bagaimana cara mencoba Premium?</summary><p>Buka KasirKu → Lainnya → Upgrade ke Premium → <b>Coba gratis</b>. Uji coba berlaku satu kali per akun Google, tanpa pembayaran.</p></details>
+  <details><summary>Printer apa yang bisa dipakai?</summary><p>Printer thermal Bluetooth 58mm atau 80mm yang mendukung ESC/POS (umumnya printer struk murah di marketplace). Cukup dipasangkan di Bluetooth HP, tanpa aplikasi RawBT.</p></details>
+  <details><summary>Apakah perlu internet?</summary><p>Tidak untuk berjualan. Internet hanya dibutuhkan untuk login Google, cermin ke Google Sheet, dan unggah foto — semuanya berjalan otomatis saat online.</p></details>
+  <details><summary>Kalau HP hilang atau ganti HP?</summary><p>Pasang KasirKu di HP baru, pilih <b>Pulihkan dari Google Sheet</b>, dan masuk dengan akun Google yang sama. Data toko dan status Premium kembali.</p></details>
+  <details><summary>Di mana data saya disimpan?</summary><p>Di perangkat Anda. Jika menghubungkan Google, salinannya ada di Google Sheet dan Google Drive milik Anda sendiri. Kami tidak menyimpan data penjualan Anda.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">KasirKu</b><br>Dikembangkan oleh <a href="https://adhyradigitech.my.id" rel="noopener">PT Adhyra Digital Technology</a><br>© 2026 PT Adhyra Digital Technology. Hak cipta dilindungi undang-undang.</div>
+  <div><a href="privacy.html">Kebijakan Privasi</a> · <a href="terms.html">Syarat &amp; Ketentuan</a> · <a href="premium.html">Premium</a> · <a href="app/">Buka aplikasi</a></div>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+  });
+});
+(function(){var u=navigator.userAgent,t=/iPhone|iPad|iPod/.test(u)?'iphone':(/Android/.test(u)?'android':'pc');
+var b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)b.click();})();
+fetch('../api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(c){
+  var set=function(sel,v){if(v!=null&&String(v).trim()!=='')document.querySelectorAll(sel).forEach(function(e){e.textContent=v;});};
+  set('.cfg-harga',c.ks_harga);set('.cfg-ket',c.ks_keterangan_harga);set('.cfg-trial',c.ks_trial_hari);
+  if(String(c.ks_trial_hari)==='0')document.querySelectorAll('.cfg-trial-txt').forEach(function(e){e.hidden=true;});
+}).catch(function(){});
+</script>
+</body>
+</html>
