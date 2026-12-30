@@ -1,0 +1,37 @@
+{
+  "name": "UtangKu - Catatan Utang Piutang & Kasbon",
+  "short_name": "UtangKu",
+  "id": "/utangku/app/",
+  "start_url": "/utangku/app/",
+  "scope": "/utangku/app/",
+  "display": "standalone",
+  "background_color": "#4338CA",
+  "theme_color": "#4338CA",
+  "description": "Utang, piutang, kasbon & pinjaman: cicilan, bunga, denda, tagih WhatsApp, foto bukti & laporan. © 2026 PT Adhyra Digital Technology",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

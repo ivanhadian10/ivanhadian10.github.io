@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TugasKu — Aplikasi Tugas, Catatan & Notulen Rapat</title>
+<meta name="description" content="Aplikasi tugas & to-do: pengingat, proyek, papan Kanban, kalender, mode fokus, catatan, notulen rapat dengan rekam & ringkasan otomatis, undangan rapat, laporan PDF & Excel.">
+<meta property="og:title" content="TugasKu — semua tugas & rapat beres">
+<meta property="og:description" content="Tugas, pengingat, proyek, notulen rapat yang tindak lanjutnya otomatis jadi tugas, dan laporan PDF berkop.">
+<meta property="og:image" content="https://kelolakeuanganku.my.id/tugasku/logo.png">
+<meta name="theme-color" content="#134E4A">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--brand:#0F766E;--deep:#134E4A;--amber:#B45309;--ink:#1C1917;--muted:#57534E;--line:#E7E5E4;--bg:#F7F6F2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--brand)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:640px){nav .links a.hide{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--brand);background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:11px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr;padding-top:36px}}
+.hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.025em}
+.hero p{font-size:18px;color:#DCFCE7;margin:0 0 26px;max-width:560px}
+.hero .btn{background:#fff;color:var(--deep);border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero small{display:block;margin-top:14px;color:#BBF7D0;font-size:14px}
+.phone{justify-self:center;width:300px;background:#0C0A09;border-radius:40px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.screen{background:var(--bg);color:var(--ink);border-radius:30px;padding:18px 16px;font-size:12px}
+.card{background:#134E4A;color:#fff;border-radius:18px;padding:14px}
+.card .k{font-size:11px;color:#D9F99D}.card .v{font-size:24px;font-weight:800}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mini div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 8px;font-size:10px;color:#DCFCE7}
+.mini b{display:block;color:#fff;font-size:12px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.acts div{border-radius:14px;padding:10px;font-weight:800;font-size:13px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.row{display:flex;justify-content:space-between;padding:4px 0}
+section{padding:64px 0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:17px;margin:0 0 30px;max-width:660px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.kinds{grid-template-columns:1fr 1fr}}
+.kind{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kind b{display:block}.kind span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .i{width:44px;height:44px;border-radius:12px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.f b{display:block;font-size:17px;margin-bottom:4px}.f p{margin:0;color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.plan.pro{border:2px solid var(--brand)}
+.plan h3{margin:0;font-size:20px}.plan .p{font-size:32px;font-weight:800;margin:4px 0 8px}.plan .p small{font-size:14px;color:var(--muted);font-weight:500}
+.plan ul{margin:0;padding-left:20px;color:var(--muted)}.plan li{padding:3px 0}
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.install{grid-template-columns:1fr}}
+.install .f ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.cta{background:var(--deep);color:#fff;border-radius:28px;padding:40px;text-align:center}
+.cta p{color:#DCFCE7;margin:0 0 20px}
+.cta .btn{background:#fff;color:var(--deep);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="./"><img src="logo.png" alt="">TugasKu</a>
+  <div class="links">
+    <a class="hide" href="#fitur">Fitur</a>
+    <a class="hide" href="#harga">Harga</a>
+    <a class="btn sm" href="app/">Buka aplikasi</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Semua tugas &amp; rapat beres, tanpa lupa.</h1>
+    <p>Catat tugas cukup diketik atau diucapkan, dapat pengingat tepat waktu, kelompokkan per proyek, dan pantau di papan Kanban. Saat rapat, rekam pembicaraan: ringkasan, keputusan, dan tindak lanjut otomatis jadi tugas. Laporan PDF berkop siap dicetak.</p>
+    <div class="btns">
+      <a class="btn" href="download/TugasKu.apk" download>⬇ Download APK Android</a>
+      <a class="btn ghost" href="app/">Pakai di iPhone / PC</a>
+    </div>
+    <small>Gratis untuk mulai · data tersimpan di HP Anda sendiri</small>
+  </div>
+  <div class="phone"><div class="screen">
+    <div style="font-size:11px;color:#57534E">Kamis, 10 Desember 2026</div>
+    <div style="font-weight:800;font-size:15px;margin-bottom:10px">Halo, Sari</div>
+    <div class="card"><div class="k">Hari ini</div><div class="v">6 dari 9 selesai</div>
+      <div class="mini"><div>Terlambat<b>1</b></div><div>Minggu ini<b>11</b></div><div>Fokus<b>1j 40m</b></div></div></div>
+    <div class="box"><div class="row"><b>Kirim penawaran</b><span>11.00</span></div><div class="row"><b>Rapat mingguan</b><span style="color:#0F766E">selesai</span></div><div class="row"><b>Bayar listrik</b><span>19.00</span></div></div>
+    <div class="box"><div class="row"><span>Notulen: Rapat marketing</span><b style="color:#0F766E">3 tindak lanjut</b></div></div>
+    <div style="font-size:10px;color:#57534E;margin-top:8px;text-align:center">Contoh tampilan</div>
+  </div></div>
+</div></header>
+
+<section id="fitur"><div class="w">
+  <h2>Untuk kerja, kuliah, dan urusan rumah</h2>
+  <p class="sub">Satu aplikasi untuk to-do harian, proyek tim, dan rapat.</p>
+  <div class="grid">
+    <div class="f"><div class="i">✍️</div><b>Tambah tugas secepat ngetik</b><p>Tulis "Telepon Budi besok 10.00 !tinggi" — tanggal, jam, dan prioritas terisi sendiri. Bisa juga dengan suara.</p></div>
+    <div class="f"><div class="i">⏰</div><b>Pengingat & rencana harian</b><p>Pengingat sebelum tenggat dan ringkasan tugas setiap pagi. Tugas rutin (harian, mingguan, bulanan) dibuat otomatis.</p></div>
+    <div class="f"><div class="i">🗂️</div><b>Proyek & papan Kanban</b><p>Kelompokkan tugas per proyek, geser kartu Belum → Dikerjakan → Selesai, lihat progresnya.</p></div>
+    <div class="f"><div class="i">📅</div><b>Kalender</b><p>Lihat tugas per tanggal, plus acara Google Calendar Anda (Premium).</p></div>
+    <div class="f"><div class="i">🎙️</div><b>Notulen rapat otomatis</b><p>Rekam rapat, transkrip ditulis langsung, lalu ringkasan, keputusan, dan tindak lanjut dibuatkan. Tindak lanjut otomatis jadi tugas.</p></div>
+    <div class="f"><div class="i">📨</div><b>Template & undangan rapat</b><p>Agenda terisi dari template. Undangan masuk Google Calendar peserta dengan link Google Meet, dan pesan WhatsApp siap kirim.</p></div>
+    <div class="f"><div class="i">⏱️</div><b>Mode fokus</b><p>Timer Pomodoro 25 menit per tugas, tercatat di statistik.</p></div>
+    <div class="f"><div class="i">📄</div><b>Laporan profesional</b><p>Penyelesaian tugas, progres proyek, kinerja tim, notulen rapat, tindak lanjut, waktu fokus — PDF berkop &amp; tanda tangan, juga Excel.</p></div>
+    <div class="f"><div class="i">☁️</div><b>Sinkron Google Sheets</b><p>Data aman di Spreadsheet Anda sendiri dan bisa dipakai di beberapa HP dan PC.</p></div>
+  </div>
+</div></section>
+
+<section id="harga" style="padding-top:0"><div class="w">
+  <h2>Harga</h2>
+  <p class="sub">Mulai gratis. Upgrade sekali bayar saat butuh sinkron & fitur rapat lengkap.</p>
+  <div class="price">
+    <div class="plan"><h3>Gratis</h3><div class="p">Rp0</div>
+      <ul><li>Tugas &amp; catatan tanpa batas</li><li>3 proyek</li><li>Pengingat, kalender, papan, fokus</li><li>Notulen rapat &amp; laporan PDF</li></ul></div>
+    <div class="plan pro"><h3>Premium</h3><div class="p"><span class="cfg-harga">Rp79.000</span> <small class="cfg-ket">sekali bayar, berlaku selamanya</small></div>
+      <ul><li>Proyek tanpa batas</li><li>Sinkron Google Spreadsheet, pakai di beberapa HP &amp; PC</li><li>Google Calendar: undangan rapat + link Meet</li><li>Ringkasan rapat otomatis (AI)</li><li>Export Excel &amp; PDF tanpa tulisan versi gratis</li></ul>
+      <p style="margin:14px 0 0"><a class="btn sm" href="premium.html">Beli Premium</a></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2>Cara pasang</h2>
+  <div class="install">
+    <div class="f"><b>Android</b><ol>
+      <li>Ketuk <a href="download/TugasKu.apk" download>Download APK</a>.</li>
+      <li>Buka file <b>TugasKu.apk</b> dari notifikasi atau folder Download.</li>
+      <li>Izinkan "instal dari sumber ini" bila diminta, lalu Instal.</li></ol></div>
+    <div class="f"><b>iPhone / iPad</b><ol>
+      <li>Buka <a href="app/">kelolakeuanganku.my.id/tugasku/app</a> di Safari.</li>
+      <li>Ketuk tombol Bagikan → <b>Tambahkan ke Layar Utama</b>.</li>
+      <li>TugasKu muncul seperti aplikasi biasa.</li></ol></div>
+    <div class="f"><b>PC / laptop</b><ol>
+      <li>Buka <a href="app/">alamat aplikasi</a> di Chrome atau Edge.</li>
+      <li>Klik ikon pasang di kolom alamat.</li></ol></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="cta">
+    <h2>Mulai rapikan tugas Anda hari ini</h2>
+    <p>Tulis satu tugas, atur pengingat, dan rasakan bedanya.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="download/TugasKu.apk" download>⬇ Download APK</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  © 2026 PT Adhyra Digital Technology · <a href="privacy.html">Kebijakan privasi</a> · <a href="terms.html">Ketentuan layanan</a>
+</div></footer>
+<script>
+document.querySelectorAll('a[href$="TugasKu.apk"]').forEach(a => a.addEventListener('click', () => {
+  try { navigator.sendBeacon('/api/dl?app=tk'); } catch (e) {}
+}));
+fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
+  if (!c) return;
+  if (c.tk_harga) document.querySelectorAll('.cfg-harga').forEach(e => e.textContent = c.tk_harga);
+  if (c.tk_keterangan_harga) document.querySelectorAll('.cfg-ket').forEach(e => e.textContent = c.tk_keterangan_harga);
+}).catch(() => {});
+</script>
+</body>
+</html>
