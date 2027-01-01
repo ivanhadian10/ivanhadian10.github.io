@@ -33,11 +33,14 @@ async function teks(request, env) {
   if (!audio || audio.length > 4e6) return json({ error: 'ukuran' }, 422);
   const campur = request.headers.get('x-bahasa') !== 'id';
   const konteks = buka(request.headers.get('x-konteks')).slice(-300);
+  // Percobaan ulang memakai cara yang lebih ringan supaya tidak tersangkut lagi.
+  const ulang = +request.headers.get('x-coba') > 0;
   const r = await env.AI.run(SUARA, {
     audio,
     language: 'id',
     vad_filter: true,
     condition_on_previous_text: false,
+    ...(ulang ? { beam_size: 1 } : {}),
     initial_prompt: ((campur ? 'Rapat berbahasa Indonesia campur English: meeting, deadline, budget, progress, follow up, update. ' : 'Rapat berbahasa Indonesia. ') + konteks).trim(),
   });
   let s = (r.segments || []).map((x) => ({ m: +x.start || 0, s: +x.end || 0, t: String(x.text || '').trim(), n: +x.no_speech_prob || 0, p: x.avg_logprob == null ? 0 : +x.avg_logprob }));
