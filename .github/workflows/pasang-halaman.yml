@@ -1,0 +1,28 @@
+name: Pasang halaman
+on:
+  push:
+    paths:
+      - 'Halaman-*.zip'
+      - '.github/workflows/pasang-halaman.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ekstrak dan simpan
+        run: |
+          shopt -s nullglob
+          for z in Halaman-*.zip; do
+            unzip -o "$z"
+            git rm -q "$z"
+          done
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada halaman baru"; exit 0; fi
+          git config user.name "Pasang halaman"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Pasang halaman dari ZIP"
+          git pull -q --rebase
+          git push
