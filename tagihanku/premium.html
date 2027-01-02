@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium TagihanKu</title>
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<nav><div class="w"><a class="merek" href="./"><img src="logo.png" alt="">TagihanKu</a><div><a href="./">Beranda</a></div></div></nav>
+<main class="w sempit dok">
+<h1>TagihanKu Premium</h1>
+<p>Sekali bayar untuk semua perangkatmu: HP Android, iPhone, dan laptop.</p>
+<p class="harga"><b class="cfg-harga">Rp79.000</b> <span class="cfg-ket">sekali bayar, berlaku selamanya</span></p>
+<ul>
+<li>Tagihan dan cicilan tanpa batas</li>
+<li>Data tersimpan di Google Drive dan Google Sheet, sama di semua perangkat</li>
+<li>Laporan bulan-bulan sebelumnya, bisa diunduh PDF dan Excel</li>
+<li>Simulasi pelunasan cicilan</li>
+<li>Foto struk</li>
+<li>Pisah profil pribadi, rumah, dan usaha</li>
+</ul>
+<h2>Cara membeli</h2>
+<p>Isi email aktifmu. Kode Premium dikirim ke email ini dan hanya berlaku bersama email ini.</p>
+<label for="email">Email</label>
+<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com">
+<p id="ket" role="alert"></p>
+<p class="aksi"><a class="tmb" id="toko" href="#" hidden>Beli sekarang</a><a class="tmb" id="wa" href="#">Beli lewat WhatsApp</a></p>
+<h2>Setelah membayar</h2>
+<ol>
+<li>Kamu menerima kode yang diawali <b>TG1-</b>.</li>
+<li>Buka TagihanKu, lalu <b>Pengaturan</b>.</li>
+<li>Isi email yang sama dengan saat membeli, tempel kodenya, lalu ketuk <b>Aktifkan</b>.</li>
+<li>Di perangkat lain, ulangi dengan email dan kode yang sama.</li>
+</ol>
+</main>
+<footer><div class="w"><p><b>TagihanKu</b><br>© 2027 PT Adhyra Digital Technology</p><p><a href="./">Beranda</a><a href="privacy.html">Kebijakan privasi</a><a href="terms.html">Syarat dan ketentuan</a></p></div></footer>
+<script>
+// Harga, WhatsApp admin, dan link toko diatur di panel admin kelolakeuanganku.my.id/admin.
+let harga='Rp79.000',toko='',wa='6285882712202';
+const $=i=>document.getElementById(i);
+const q=new URLSearchParams(location.search).get('email');if(q)$('email').value=q;
+const email=()=>$('email').value.trim().toLowerCase();
+function siap(ev){ev.preventDefault();if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email()))return true;$('ket').textContent='Isi emailmu dulu, contohnya nama@email.com.';$('email').focus();return false}
+function pasang(){document.querySelectorAll('.cfg-harga').forEach(e=>e.textContent=harga);$('toko').hidden=!toko;$('wa').hidden=!wa;$('wa').classList.toggle('pucat',!!toko)}
+$('toko').addEventListener('click',async ev=>{if(!siap(ev))return;try{await navigator.clipboard.writeText(email())}catch(e){}alert('Email '+email()+' sudah disalin. Tempel di kolom email saat membayar.');location.href=toko});
+$('wa').addEventListener('click',ev=>{if(!siap(ev))return;location.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya ingin membeli TagihanKu Premium ('+harga+').\nEmail: '+email())});
+pasang();
+fetch('../api/config',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{
+  if(c.tg_harga)harga=String(c.tg_harga);
+  if(c.tg_keterangan_harga)document.querySelectorAll('.cfg-ket').forEach(e=>e.textContent=c.tg_keterangan_harga);
+  toko=/^https:\/\//.test(c.tg_link_toko||'')?c.tg_link_toko:'';
+  wa=String(c.whatsapp_admin||'').replace(/\D/g,'').replace(/^0/,'62');pasang();
+}).catch(()=>{});
+</script>
+</body>
+</html>

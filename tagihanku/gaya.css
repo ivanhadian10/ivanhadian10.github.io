@@ -16,7 +16,7 @@ nav .w div{display:flex;align-items:center;gap:24px}nav div div a{color:#334155;
 h1,h2{font-family:Bricolage,Jakarta,sans-serif;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,80px);line-height:1}h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08}h3{font-size:clamp(24px,2.8vw,31px);line-height:1.2;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
 header{background:#0F766E;color:#fff;overflow:hidden}
-.atas{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:64px;height:660px}
+.atas{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:64px;height:700px}
 .atas .hp{align-self:start}.pembuka{font-size:20px;margin:24px 0 32px;max-width:34em;color:#E6FFFA}
 .ket{font-size:15px;color:#475569;margin-top:16px}header .ket{color:#CCFBF1}.tengah{text-align:center}
 .hp{width:300px;justify-self:center;background:#0F172A;border-radius:42px;padding:11px;box-shadow:0 24px 50px #0f172a40}
@@ -32,3 +32,9 @@ footer{border-top:1px solid #DCE3E8;padding:34px 0;font-size:15px;color:#475569}
 .dok{padding:56px 22px 80px}.dok h1{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.dok h2{font-size:24px;letter-spacing:-.01em;margin:34px 0 8px}.dok p,.dok li{color:#334155}.dok ul{padding-left:1.3em}
 @media(max-width:820px){nav div div a:not(.tmb){display:none}.atas{grid-template-columns:1fr;height:auto;padding-top:48px;gap:40px}.atas .hp{height:400px;padding-bottom:0;border-radius:42px 42px 0 0;overflow:hidden}.pembuka{font-size:18px}.atas .tmb{display:block;text-align:center}section{padding:64px 0}.baris{grid-template-columns:1fr;gap:28px;margin-top:56px}.balik>div:first-child{order:0}.hp{width:min(280px,80vw)}th,td{font-size:15px;padding-right:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.aksi{display:flex;flex-wrap:wrap;gap:12px}.tmb.garis{background:none;color:#fff;box-shadow:inset 0 0 0 2px #99F6E4}.tmb.garis:hover{background:#115E59}.tmb.pucat{background:#DCE7E5}.beli{margin-top:30px}
+.satu{margin-top:88px;max-width:42em}.satu p{margin-top:14px;color:#334155}#pasang h3{margin-top:40px}#pasang h3+ol{margin-top:10px}
+.dok .harga{font-size:18px;margin:22px 0}.harga b{font:800 44px Bricolage,Jakarta,sans-serif;color:#0F766E;letter-spacing:-.02em;margin-right:8px}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;font:inherit;padding:14px 16px;border:1px solid #94A3B8;border-radius:12px;background:#fff;color:#0F172A}input:focus-visible{outline:3px solid #FFB800;outline-offset:1px}#ket{color:#B91C1C;font-weight:700;min-height:1.7em;margin-top:6px}
+@media(max-width:820px){.aksi .tmb{flex:1 1 100%;text-align:center}}

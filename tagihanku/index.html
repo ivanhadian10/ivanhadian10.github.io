@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TagihanKu: pengingat tagihan dan cicilan</title>
-<meta name="description" content="Aplikasi Android untuk mencatat tagihan rutin dan cicilan. Diingatkan sebelum jatuh tempo, lengkap dengan kalender, jadwal angsuran, dan laporan bulanan.">
+<meta name="description" content="Aplikasi untuk mencatat tagihan rutin dan cicilan di Android, iPhone, dan laptop. Lengkap dengan pengingat, kalender, jadwal angsuran, dan Google Sheet.">
 <meta name="theme-color" content="#0F766E">
 <meta property="og:title" content="TagihanKu: pengingat tagihan dan cicilan">
 <meta property="og:description" content="Catat sekali, diingatkan sebelum jatuh tempo.">
@@ -16,15 +16,15 @@
 <body>
 <nav><div class="w">
   <a class="merek" href="./"><img src="logo.png" alt="">TagihanKu</a>
-  <div><a href="#fitur">Fitur</a><a href="#harga">Gratis dan Premium</a><a href="#pasang">Cara pasang</a><a href="#tanya">Tanya jawab</a><a class="tmb kecil" href="../api/dl?app=tg">Download</a></div>
+  <div><a href="#fitur">Fitur</a><a href="#harga">Gratis dan Premium</a><a href="#pasang">Cara pasang</a><a href="#tanya">Tanya jawab</a><a class="tmb kecil" href="app/">Buka aplikasi</a></div>
 </div></nav>
 
 <header><div class="w atas">
   <div>
     <h1>Tagihan dibayar sebelum telat.</h1>
     <p class="pembuka">Catat listrik, internet, BPJS, sampai cicilan motor sekali saja. TagihanKu mengingatkan tiga hari sebelumnya, sehari sebelumnya, dan di hari jatuh tempo.</p>
-    <a class="tmb" href="../api/dl?app=tg">Download APK Android</a>
-    <p class="ket">Gratis sampai 10 tagihan dan 2 cicilan. Untuk HP Android.</p>
+    <p class="aksi"><a class="tmb" href="../api/dl?app=tg">Download APK Android</a><a class="tmb garis" href="app/">Buka di iPhone atau laptop</a></p>
+    <p class="ket">Gratis sampai 10 tagihan dan 2 cicilan.</p>
   </div>
   <div class="hp"><img src="img/beranda.webp" width="624" height="1350" alt="Beranda TagihanKu: total tagihan bulan ini, jumlah yang terlambat, dan daftar yang perlu dibayar"></div>
 </div></header>
@@ -33,7 +33,7 @@
 <section id="fitur"><div class="w">
   <h2>Yang bisa dilakukan TagihanKu</h2>
   <div class="baris">
-    <div><h3>Mengingatkan sampai dibayar</h3><p>Masih terlewat? Kamu diingatkan lagi tiap hari, sampai tujuh hari. Kalau sedang sibuk, tunda satu jam langsung dari notifikasinya.</p><p>Jam pengingat dan jam tenang di malam hari bisa diatur.</p></div>
+    <div><h3>Mengingatkan sampai dibayar</h3><p>Masih terlewat? Kamu diingatkan lagi tiap hari, sampai tujuh hari. Kalau sedang sibuk, tunda satu jam langsung dari notifikasinya.</p><p>Jam pengingat dan jam tenang di malam hari bisa diatur. Di iPhone dan laptop, jatuh temponya disimpan ke Kalender supaya alarmnya tetap muncul.</p></div>
     <div class="hp"><img loading="lazy" src="img/pengingat.webp" width="624" height="1350" alt="Kotak notifikasi berisi tagihan terlambat, tagihan yang segera jatuh tempo, dan peringatan listrik naik 22 persen"></div>
   </div>
   <div class="baris balik">
@@ -48,12 +48,13 @@
     <div><h3>Merangkum pengeluaran tagihan</h3><p>Laporan bulanan menampilkan yang sudah dibayar, yang belum, tagihan terbesar per kategori, dan grafik enam bulan terakhir.</p></div>
     <div class="hp"><img loading="lazy" src="img/laporan.webp" width="624" height="1350" alt="Laporan bulanan dengan total tagihan dan grafik enam bulan"></div>
   </div>
+  <div class="satu"><h3>Datanya sama di semua perangkat</h3><p>Hubungkan akun Google, lalu tagihan yang dicatat di HP muncul juga di iPhone dan laptop. Semuanya tersusun rapi di Google Sheet milikmu: tagihan, cicilan, jadwal, dan pembayaran. Ini fitur Premium.</p></div>
   <p class="ket tengah">Angka di gambar hanya data contoh.</p>
 </div></section>
 
 <section id="harga" class="gelap"><div class="w">
   <h2>Mulai gratis, Premium kalau perlu</h2>
-  <p>Semua fitur Premium bisa dicoba gratis selama 7 hari. Mulainya dari dalam aplikasi, di menu Pengaturan.</p>
+  <p>Premium <b class="cfg-harga">Rp79.000</b>, <span class="cfg-ket">sekali bayar, berlaku selamanya</span>. <span class="cfg-uji">Semua fiturnya bisa dicoba gratis selama <span class="cfg-hari">7</span> hari, mulainya dari menu Pengaturan di aplikasi.</span></p>
   <div class="tabel"><table>
     <thead><tr><th scope="col">Fitur</th><th scope="col">Gratis</th><th scope="col">Premium</th></tr></thead>
     <tbody>
@@ -61,16 +62,19 @@
       <tr><th scope="row">Cicilan aktif</th><td>2</td><td>Tanpa batas</td></tr>
       <tr><th scope="row">Pengingat dan kalender</th><td>Ya</td><td>Ya</td></tr>
       <tr><th scope="row">Laporan bulan ini</th><td>Ya</td><td>Ya</td></tr>
+      <tr><th scope="row">Simpan ke Google Drive dan Google Sheet</th><td>Tidak</td><td>Ya</td></tr>
       <tr><th scope="row">Laporan bulan lain, unduh PDF dan Excel</th><td>Tidak</td><td>Ya</td></tr>
       <tr><th scope="row">Simulasi pelunasan cicilan</th><td>Tidak</td><td>Ya</td></tr>
       <tr><th scope="row">Foto struk</th><td>Tidak</td><td>Ya</td></tr>
       <tr><th scope="row">Pisah profil pribadi, rumah, dan usaha</th><td>Tidak</td><td>Ya</td></tr>
     </tbody>
   </table></div>
+  <p class="beli"><a class="tmb" href="premium.html">Beli Premium</a></p>
 </div></section>
 
 <section id="pasang"><div class="w sempit">
-  <h2>Cara memasang di Android</h2>
+  <h2>Cara memasang</h2>
+  <h3>Android</h3>
   <ol>
     <li>Ketuk <a href="../api/dl?app=tg">Download APK Android</a>.</li>
     <li>Buka file <b>TagihanKu.apk</b> dari notifikasi atau folder Download.</li>
@@ -78,20 +82,41 @@
     <li>Di HP Samsung, matikan dulu <b>Auto Blocker</b> di Pengaturan, Keamanan dan privasi. Nyalakan lagi setelah selesai memasang.</li>
     <li>Buka TagihanKu dan izinkan notifikasinya supaya pengingatnya muncul.</li>
   </ol>
+  <h3>iPhone dan iPad</h3>
+  <ol>
+    <li>Buka <a href="app/">kelolakeuanganku.my.id/tagihanku/app</a> di <b>Safari</b>.</li>
+    <li>Ketuk tombol <b>Bagikan</b>, kotak dengan panah ke atas.</li>
+    <li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li>
+    <li>Buka TagihanKu dari layar utama, bukan dari Safari, karena datanya tersimpan terpisah.</li>
+  </ol>
+  <h3>Laptop dan PC</h3>
+  <ol>
+    <li>Buka <a href="app/">kelolakeuanganku.my.id/tagihanku/app</a> di <b>Chrome</b> atau <b>Edge</b>.</li>
+    <li>Klik ikon <b>Instal</b> di ujung kanan kolom alamat.</li>
+    <li>TagihanKu muncul di menu Start seperti aplikasi lain.</li>
+  </ol>
 </div></section>
 
 <section id="tanya"><div class="w sempit">
   <h2>Tanya jawab</h2>
-  <details><summary>Datanya disimpan di mana?</summary><p>Di HP kamu. Untuk berjaga-jaga, buat file cadangan dari menu Pengaturan lalu simpan di tempat aman. File itu bisa dipulihkan kalau kamu ganti HP.</p></details>
+  <details><summary>Datanya disimpan di mana?</summary><p>Di perangkatmu. Dengan Premium, datanya juga tersimpan di Google Drive dan Google Sheet milikmu sendiri. Tanpa Premium, buat file cadangan dari menu Pengaturan dan simpan di tempat aman.</p></details>
   <details><summary>Apakah TagihanKu membayarkan tagihan saya?</summary><p>Tidak. TagihanKu mencatat dan mengingatkan. Pembayarannya tetap kamu lakukan lewat bank, e-wallet, atau loket seperti biasa.</p></details>
   <details><summary>Kenapa pengingatnya tidak muncul?</summary><p>Pastikan izin notifikasi TagihanKu aktif, dan baterainya diatur ke Tidak dibatasi di pengaturan aplikasi HP. Lalu coba tombol Kirim notifikasi uji coba di Pengaturan Notifikasi.</p></details>
-  <details><summary>Bisa dipakai di iPhone atau laptop?</summary><p>Belum. Saat ini TagihanKu hanya untuk Android.</p></details>
+  <details><summary>Apa bedanya versi iPhone dan laptop?</summary><p>Fiturnya sama, tetapi versi web tidak bisa mengirim notifikasi saat ditutup. Sebagai gantinya, buka Pengaturan, Pengaturan notifikasi, lalu Simpan ke kalender. Alarmnya muncul dari aplikasi Kalender.</p></details>
+  <details><summary>Bagaimana cara mengaktifkan Premium?</summary><p>Setelah membeli di halaman <a href="premium.html">Premium</a>, kamu menerima kode yang diawali TG1-. Buka Pengaturan di TagihanKu, isi email dan kodenya, lalu ketuk Aktifkan. Kode yang sama berlaku di semua perangkatmu.</p></details>
 </div></section>
 </main>
 
 <footer><div class="w">
   <p><b>TagihanKu</b><br>Dibuat oleh <a href="https://adhyradigitech.my.id" rel="noopener">PT Adhyra Digital Technology</a></p>
-  <p><a href="../">Aplikasi lain</a><a href="privacy.html">Kebijakan privasi</a><a href="terms.html">Syarat dan ketentuan</a></p>
+  <p><a href="../">Aplikasi lain</a><a href="premium.html">Premium</a><a href="privacy.html">Kebijakan privasi</a><a href="terms.html">Syarat dan ketentuan</a></p>
 </div></footer>
+<script>
+fetch('../api/config',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{
+  const isi=(s,v)=>{if(v!=null&&String(v).trim())document.querySelectorAll(s).forEach(e=>e.textContent=v)};
+  isi('.cfg-harga',c.tg_harga);isi('.cfg-ket',c.tg_keterangan_harga);isi('.cfg-hari',c.tg_trial_hari);
+  if(String(c.tg_trial_hari)==='0')document.querySelectorAll('.cfg-uji').forEach(e=>e.hidden=true);
+}).catch(()=>{});
+</script>
 </body>
 </html>
